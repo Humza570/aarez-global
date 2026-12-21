@@ -285,17 +285,16 @@ export default function DestinationExplorer() {
         <div className="section-heading destination-heading">
           <div>
             <div className="eyebrow light">
-              <span /> EXPLORE DESTINATIONS
+              <span /> COUNTRIES WE SERVE
             </div>
             <h2 id="dest-title">
-              A global outlook.
-              <br />A personal journey.
+              Explore Your <span>Global Opportunities</span>
             </h2>
           </div>
           <p>
-            Explore five priority destinations for your education and global
-            mobility ambitions. Options depend on your profile and current
-            programme requirements.
+            We offer consultancy and guidance across multiple international
+            destinations. Options depend on your profile and current programme
+            requirements.
           </p>
         </div>
         <div className="destination-layout">
