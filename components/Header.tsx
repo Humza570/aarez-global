@@ -5,15 +5,11 @@ import {
   ArrowUpRight,
   ChevronDown,
   ChevronRight,
-  Mail,
-  MapPin,
-  Phone,
   Menu,
   X,
 } from "lucide-react";
 import { useEffect, useState } from "react";
 import { divisions } from "../app/home-content";
-import { contact, socialProfiles } from "../app/contact";
 
 const destinations = [
   "United Kingdom",
@@ -47,52 +43,14 @@ export default function Header() {
         if (event.key === "Escape") closeMenu();
       }}
     >
-      <div className="topbar">
-        <div className="container topbar-inner">
-          <div className="topbar-contact">
-            <a href={`tel:${contact.phoneHref}`}>
-              <Phone size={14} />
-              {contact.phone}
-            </a>
-            <a href={`mailto:${contact.email}`}>
-              <Mail size={14} />
-              {contact.email}
-            </a>
-            <span className="topbar-location">
-              <MapPin size={14} /> Lahore, Pakistan
-            </span>
-          </div>
-          <div className="topbar-social">
-            {socialProfiles.map(({ name, icon: Icon, href }) => (
-              <a
-                key={name}
-                href={href}
-                aria-label={name}
-                onClick={(event) => {
-                  if (href === "#") event.preventDefault();
-                }}
-              >
-                <Icon size={14} />
-              </a>
-            ))}
-            <a
-              className="topbar-assessment"
-              href="#assessment"
-              onClick={closeMenu}
-            >
-              Eligibility Assessment <ArrowUpRight size={14} />
-            </a>
-          </div>
-        </div>
-      </div>
       <div className="container header-inner">
         <a className="site-logo" href="/" aria-label="Aarez Global home">
           <Image
             unoptimized
-            src="/brand-logo.webp"
-            width={420}
-            height={301}
-            alt="Aarez Global Study Abroad & Immigration"
+            src="/brand-navbar.png"
+            width={480}
+            height={341}
+            alt=""
             preload
           />
         </a>
