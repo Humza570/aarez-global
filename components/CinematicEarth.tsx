@@ -339,7 +339,8 @@ export default function CinematicEarth({
         });
         pins.forEach((p, i) => p.scale.setScalar(i === current ? 1.8 : 1));
       }
-      const dt = Math.min(0.05, (time - lastFrame) / 1000);
+      // The first animation frame timestamp can predate effect initialization.
+      const dt = THREE.MathUtils.clamp((time - lastFrame) / 1000, 0, 0.05);
       lastFrame = time;
       if (!dragging) flightElapsed += dt;
       if (!landed && (reduced || flightElapsed >= flightDuration)) {
@@ -373,7 +374,7 @@ export default function CinematicEarth({
       const elapsed = (time - start) / 1000;
       const progress = reduced
         ? 1
-        : Math.min(1, flightElapsed / flightDuration);
+        : THREE.MathUtils.clamp(flightElapsed / flightDuration, 0, 1);
       const curve = routes[active].curve;
       const position = curve.getPointAt(progress);
       const forward = curve.getTangentAt(progress).normalize();
