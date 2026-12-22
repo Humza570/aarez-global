@@ -18,7 +18,7 @@ const slides = [
     accent: "Global Opportunities",
     body: "Connecting people, education and businesses across borders.",
     detail:
-      "Whether you aspire to study abroad, explore international career opportunities or invest overseas, we help you navigate your journey with confidence.",
+      "Whether you aspire to study abroad, explore skilled immigration, business migration or investment migration opportunities, we help you navigate your journey with confidence.",
     image: "/images/hero.webp",
     alt: "International travellers walking through an airport terminal",
     href: "#services",
@@ -122,7 +122,7 @@ export default function HeroCarousel() {
             aria-label={`${i + 1} of ${slides.length}`}
           >
             <div className="slide-image">
-              <Image
+              <Image unoptimized
                 src={slide.image}
                 alt={slide.alt}
                 fill
@@ -203,3 +203,5 @@ export default function HeroCarousel() {
     </section>
   );
 }
+
+

@@ -21,6 +21,7 @@ import {
   UsersRound,
 } from "lucide-react";
 import Header from "../components/Header";
+import Footer from "../components/Footer";
 import HeroCarousel from "../components/HeroCarousel";
 import Consultation from "../components/Consultation";
 import DestinationExplorer from "../components/DestinationExplorer";
@@ -91,6 +92,7 @@ export default function Home() {
             <div className="about-visual">
               <div className="about-image">
                 <Image
+                  unoptimized
                   src="/images/about.webp"
                   alt="International business professionals discussing opportunities"
                   fill
@@ -99,6 +101,7 @@ export default function Home() {
               </div>
               <div className="about-emblem">
                 <Image
+                  unoptimized
                   src="/brand-logo.webp"
                   alt="Aarez Global brand crest"
                   width={140}
@@ -188,6 +191,7 @@ export default function Home() {
                   >
                     <div className="service-image">
                       <Image
+                        unoptimized
                         src={division.image}
                         alt={division.alt}
                         fill
@@ -232,6 +236,7 @@ export default function Home() {
           <div className="container scholarship-grid">
             <div className="scholarship-visual">
               <Image
+                unoptimized
                 src="/images/slide-study.webp"
                 alt="Students on a university campus"
                 fill
@@ -336,24 +341,38 @@ export default function Home() {
                 Your Journey <span>Starts Here</span>
               </h2>
             </div>
-            <ol className="process-grid">
-              {steps.map((step, index) => {
-                const Icon = processIcons[index];
-                return (
-                  <li key={step.title}>
-                    <div className="process-icon">
-                      <Icon size={26} strokeWidth={1.7} />
-                      <span>{String(index + 1).padStart(2, "0")}</span>
-                    </div>
-                    <h3>{step.title}</h3>
-                    <p>{step.description}</p>
-                  </li>
-                );
-              })}
-            </ol>
+            <div className="journey-track">
+              <div className="journey-rail" aria-hidden="true">
+                <span />
+              </div>
+              <ol className="process-grid">
+                {steps.map((step, index) => {
+                  const Icon = processIcons[index];
+                  return (
+                    <li key={step.title}>
+                      <div className="journey-step-card">
+                        <div className="process-icon">
+                          <Icon size={26} strokeWidth={1.7} />
+                          <span>{String(index + 1).padStart(2, "0")}</span>
+                        </div>
+                        <h3>{step.title}</h3>
+                        <p>{step.description}</p>
+                      </div>
+                    </li>
+                  );
+                })}
+              </ol>
+            </div>
           </div>
         </section>
         <section className="consultation-section section" id="consultation">
+          <div className="consultation-atmosphere" aria-hidden="true">
+            <span />
+            <span />
+            <span />
+            <i />
+            <i />
+          </div>
           <div className="container consultation-grid">
             <div className="consultation-copy">
               <div className="section-label">
@@ -425,58 +444,7 @@ export default function Home() {
           </div>
         </section>
       </main>
-      <footer className="site-footer">
-        <div className="container footer-grid">
-          <div className="footer-brand">
-            <Image
-              src="/brand-logo.webp"
-              width={420}
-              height={301}
-              alt="Aarez Global"
-            />
-            <p>Your Gateway to Global Opportunities.</p>
-            <p>
-              Connecting people, education, businesses and opportunities across
-              borders.
-            </p>
-          </div>
-          <div>
-            <h3>Quick Links</h3>
-            <a href="/">Home</a>
-            <a href="#about">About Us</a>
-            <a href="#services">Our Services</a>
-            <a href="#destinations">Countries</a>
-            <a href="#faq">FAQs</a>
-            <a href="#consultation">Contact Us</a>
-          </div>
-          <div>
-            <h3>Our Services</h3>
-            {divisions.map((division) => (
-              <a key={division.id} href={`#${division.id}`}>
-                {division.title}
-              </a>
-            ))}
-            <a href="#assessment">Eligibility Assessment</a>
-          </div>
-          <div>
-            <h3>Get in Touch</h3>
-            <p>Speak to an advisor to discuss your international ambitions.</p>
-            <a className="button button-gold" href="#consultation">
-              Book a Consultation <ArrowUpRight size={17} />
-            </a>
-          </div>
-        </div>
-        <div className="container footer-bottom">
-          <p>
-            © {new Date().getFullYear()} Aarez Global. All Rights Reserved.
-          </p>
-          <div>
-            <span aria-disabled="true">Privacy Policy</span>
-            <span aria-disabled="true">Terms & Conditions</span>
-            <span aria-disabled="true">Immigration Disclaimer</span>
-          </div>
-        </div>
-      </footer>
+      <Footer />
     </>
   );
 }

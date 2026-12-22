@@ -5,12 +5,15 @@ import {
   ArrowUpRight,
   ChevronDown,
   ChevronRight,
-  Globe2,
+  Mail,
+  MapPin,
+  Phone,
   Menu,
   X,
 } from "lucide-react";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { divisions } from "../app/home-content";
+import { contact, socialProfiles } from "../app/contact";
 
 const destinations = [
   "United Kingdom",
@@ -23,6 +26,13 @@ const resources = ["News & Updates", "FAQs", "Our Partners"];
 
 export default function Header() {
   const [open, setOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
+  useEffect(() => {
+    const update = () => setScrolled(window.scrollY > 24);
+    update();
+    window.addEventListener("scroll", update, { passive: true });
+    return () => window.removeEventListener("scroll", update);
+  }, []);
   const [dropdown, setDropdown] = useState<string | null>(null);
   const closeMenu = () => {
     setOpen(false);
@@ -32,25 +42,53 @@ export default function Header() {
     setDropdown((current) => (current === name ? null : name));
   return (
     <header
-      className="header"
+      className={scrolled ? "header is-scrolled" : "header"}
       onKeyDown={(event) => {
         if (event.key === "Escape") closeMenu();
       }}
     >
       <div className="topbar">
         <div className="container topbar-inner">
-          <span>
-            <Globe2 size={17} strokeWidth={1.7} /> Connecting people, education
-            and businesses across borders.
-          </span>
-          <a href="#assessment" onClick={closeMenu}>
-            Preliminary Eligibility Assessment <ArrowUpRight size={15} />
-          </a>
+          <div className="topbar-contact">
+            <a href={`tel:${contact.phoneHref}`}>
+              <Phone size={14} />
+              {contact.phone}
+            </a>
+            <a href={`mailto:${contact.email}`}>
+              <Mail size={14} />
+              {contact.email}
+            </a>
+            <span className="topbar-location">
+              <MapPin size={14} /> Lahore, Pakistan
+            </span>
+          </div>
+          <div className="topbar-social">
+            {socialProfiles.map(({ name, icon: Icon, href }) => (
+              <a
+                key={name}
+                href={href}
+                aria-label={name}
+                onClick={(event) => {
+                  if (href === "#") event.preventDefault();
+                }}
+              >
+                <Icon size={14} />
+              </a>
+            ))}
+            <a
+              className="topbar-assessment"
+              href="#assessment"
+              onClick={closeMenu}
+            >
+              Eligibility Assessment <ArrowUpRight size={14} />
+            </a>
+          </div>
         </div>
       </div>
       <div className="container header-inner">
         <a className="site-logo" href="/" aria-label="Aarez Global home">
           <Image
+            unoptimized
             src="/brand-logo.webp"
             width={420}
             height={301}

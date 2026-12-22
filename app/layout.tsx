@@ -1,10 +1,13 @@
 import type { Metadata } from "next";
 import "./globals.css";
+import { contact } from "./contact";
+import FloatingActions from "../components/FloatingActions";
+import PageTransitions from "../components/PageTransitions";
 
 const siteUrl = process.env.NEXT_PUBLIC_SITE_URL;
-const title = "Aarez Global | Study Abroad, Immigration & Investment Migration";
+const title = "Aarez Global | Study Abroad & Immigration Consultants";
 const description =
-  "Aarez Global provides international education, student visa, skilled immigration, business and investment migration guidance. Explore your options and request a consultation.";
+  "Explore study abroad, student visas, skilled immigration, business and investment migration with Aarez Global. Book a personalised consultation.";
 export const metadata: Metadata = {
   metadataBase: siteUrl ? new URL(siteUrl) : undefined,
   title: { default: title, template: "%s | Aarez Global" },
@@ -44,7 +47,7 @@ export const metadata: Metadata = {
 export default function RootLayout({
   children,
 }: Readonly<{ children: React.ReactNode }>) {
-  const schema = {
+  const organization = {
     "@context": "https://schema.org",
     "@type": "Organization",
     name: "Aarez Global",
@@ -53,6 +56,12 @@ export default function RootLayout({
       ? { url: siteUrl, logo: new URL("/brand-crest.png", siteUrl).toString() }
       : {}),
   };
+  const website = {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    name: "Aarez Global",
+    ...(siteUrl ? { url: siteUrl } : {}),
+  };
   return (
     <html lang="en">
       <body>
@@ -60,13 +69,19 @@ export default function RootLayout({
           Skip to content
         </a>
         {children}
+        <PageTransitions />
+        <FloatingActions />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{
-            __html: JSON.stringify(schema).replace(/</g, "\\u003c"),
+            __html: JSON.stringify([organization, website]).replace(
+              /</g,
+              "\\u003c",
+            ),
           }}
         />
       </body>
     </html>
   );
 }
+
