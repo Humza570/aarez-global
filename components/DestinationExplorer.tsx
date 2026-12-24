@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import CinematicEarth from "./CinematicEarth";
+import Swoosh from "./Swoosh";
 import Image from "next/image";
 const destinations = [
   {
@@ -9,44 +10,34 @@ const destinations = [
     location: [-0.1276, 51.5072] as [number, number],
     region: "London, United Kingdom",
     image: "/images/uk.webp",
-    description:
-      "Explore possible business pathways in the United Kingdom, along with university courses and research opportunities.",
-    topics: ["Business migration", "Study abroad"],
+    topics: ["Study abroad", "Business migration", "Investment migration"],
   },
   {
     name: "Canada",
     location: [-79.3832, 43.6532] as [number, number],
     region: "Toronto, Canada",
     image: "/images/canada.webp",
-    description:
-      "Discuss business pathways, skilled professional mobility and education that may be relevant to your goals in Canada.",
-    topics: ["Business migration", "Skilled migration", "Study abroad"],
+    topics: ["Study abroad", "Skilled immigration", "Business migration", "Investment migration"],
   },
   {
     name: "Europe",
     location: [2.3522, 48.8566] as [number, number],
     region: "Paris, France",
     image: "/images/europe.webp",
-    description:
-      "Discuss business, investment and study pathways across Europe, subject to the requirements of individual countries.",
-    topics: ["Business migration", "Investment migration", "Study abroad"],
+    topics: ["Study abroad", "Business migration", "Investment migration"],
   },
   {
     name: "Australia",
     location: [151.2093, -33.8688] as [number, number],
     region: "Sydney, Australia",
     image: "/images/australia.webp",
-    description:
-      "Explore potential skilled migration and education opportunities based on your background, qualifications and current requirements.",
-    topics: ["Skilled migration", "Study abroad"],
+    topics: ["Study abroad", "Skilled immigration", "Business migration", "Investment migration"],
   },
   {
     name: "China",
     location: [116.4074, 39.9042] as [number, number],
     region: "Beijing, China",
     image: "/images/china.svg",
-    description:
-      "One of our major study destinations. Explore university admissions, scholarship options and student visa guidance for China.",
     topics: ["Study abroad"],
   },
   {
@@ -54,8 +45,6 @@ const destinations = [
     location: [-74.006, 40.7128] as [number, number],
     region: "New York, United States",
     image: "/images/usa.webp",
-    description:
-      "Explore university selection, undergraduate and postgraduate study, research options and student visa guidance.",
     topics: ["Study abroad"],
   },
 ];
@@ -82,6 +71,7 @@ export default function DestinationExplorer() {
       id="destinations"
       aria-labelledby="dest-title"
     >
+      <Swoosh from="royal" />
       <div className="shell">
         <div className="section-heading destination-heading">
           <div>
@@ -94,8 +84,7 @@ export default function DestinationExplorer() {
           </div>
           <p>
             We offer consultancy and guidance across multiple international
-            destinations. Options depend on your profile and current programme
-            requirements.
+            destinations.
           </p>
         </div>
         <div className="destination-layout">
@@ -142,7 +131,6 @@ export default function DestinationExplorer() {
                 key={destination.name}
               >
                 <h3>{destination.name}</h3>
-                <p>{destination.description}</p>
                 <div className="destination-topics">
                   {destination.topics.map((topic) => (
                     <span key={topic}>{topic}</span>
@@ -156,9 +144,9 @@ export default function DestinationExplorer() {
           </div>
         </div>
         <p className="destination-more">
-          Business and investment enquiries also cover Turkey, Malaysia, the
-          Caribbean States, Azerbaijan and Singapore, subject to programme
-          availability.
+          Study destinations also include Turkey and Malaysia. Business and
+          investor immigration also covers Turkey, Malaysia, the Caribbean
+          States, Azerbaijan and Singapore.
         </p>
       </div>
     </section>

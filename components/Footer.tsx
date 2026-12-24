@@ -8,10 +8,9 @@ export default function Footer() {
     <footer className="site-footer redesigned-footer">
       <div className="container footer-callout">
         <div>
-          <h2>Your next chapter starts here.</h2>
+          <h2>Ready to take the next step?</h2>
           <p>
-            Connect with Aarez Global to explore your international
-            opportunities.
+            Book your consultation with Aarez Global today.
           </p>
         </div>
         <a className="button button-gold" href="#consultation">
@@ -30,8 +29,10 @@ export default function Footer() {
             />
           </a>
           <p>
-            Connecting businesses, investors, professionals and students with
-            opportunities across borders.
+            <strong>Ambition Knows No Borders.</strong>
+            <br />
+            Connecting people, education, businesses and opportunities across
+            borders.
           </p>
           <div className="footer-social">
             {socialProfiles.map(({ name, icon: Icon, href }) =>
@@ -101,7 +102,8 @@ export default function Footer() {
         <div>
           <span aria-disabled="true">Privacy Policy</span>
           <span aria-disabled="true">Terms & Conditions</span>
-          <span aria-disabled="true">Immigration Disclaimer</span>
+          <span aria-disabled="true">Disclaimer</span>
+          <span aria-disabled="true">Refund Policy</span>
         </div>
       </div>
     </footer>

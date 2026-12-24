@@ -4,14 +4,16 @@ import { useEffect } from "react";
 /* Each group reveals its items one after another as it scrolls into view.
    [selector, direction] - direction "up" (default), "left" or "right". */
 const groups: [string, string?][] = [
-  [".pathways-inner > a"],
+  [".section-head > *"],
+  [".offer-grid > li"],
   [".audience-head"],
   [".audience-panels > li"],
   [".about-visual", "left"],
   [".about-content > *", "right"],
+  [".about-more > div"],
   [".center-heading > *"],
-  [".service-card"],
-  [".service-bottom"],
+  [".detail-intro", "left"],
+  [".detail-list > div"],
   [".destination-heading > *"],
   [".destination-layout > :first-child", "left"],
   [".destination-content", "right"],

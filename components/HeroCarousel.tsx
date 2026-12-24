@@ -6,21 +6,27 @@ import {
   ArrowLeft,
   ArrowRight,
   ArrowUpRight,
+  BriefcaseBusiness,
+  GraduationCap,
+  Landmark,
   Pause,
   Play,
+  UsersRound,
 } from "lucide-react";
 import { useEffect, useState } from "react";
+import { divisions } from "../app/home-content";
+
+const serviceIcons = [BriefcaseBusiness, Landmark, UsersRound, GraduationCap];
 
 const slides = [
   {
-    category: "IMMIGRATION & BUSINESS CONSULTANCY",
-    heading: "Global Mobility for",
-    accent: "Business and Investors",
-    body: "Business migration, investment migration and skilled immigration advisory.",
-    detail:
-      "For entrepreneurs, investors and professionals planning their next move abroad, with study abroad support for the next generation.",
-    image: "/images/slide-business.webp",
-    alt: "Two business executives walking through a high-rise office at sunset",
+    category: "ALL SERVICES",
+    heading: "Connecting people, education and businesses across borders.",
+    accent: "",
+    body: "",
+    detail: "",
+    image: "/images/hero.webp",
+    alt: "Two young travellers with luggage walking through a bright airport terminal",
     href: "#services",
   },
   {
@@ -29,7 +35,7 @@ const slides = [
     accent: "Business Migration.",
     body: "We assist entrepreneurs and business professionals in exploring international business immigration opportunities.",
     detail:
-      "Entrepreneur programmes, business establishment guidance and international business mobility.",
+      "Business immigration pathways, entrepreneur programmes, business establishment guidance and international business mobility.",
     image: "/images/about.webp",
     alt: "Business advisors in a boardroom meeting",
     href: "#business",
@@ -38,9 +44,9 @@ const slides = [
     category: "INVESTMENT MIGRATION",
     heading: "Invest",
     accent: "Beyond Borders.",
-    body: "Explore international investment and migration opportunities, including residency and citizenship by investment, where available.",
+    body: "We assist investors in exploring international investment opportunities, including residency and citizenship by investment, where available.",
     detail:
-      "Investor programme options, preliminary pathway assessment and documentation assistance.",
+      "Investor immigration options and investment-based residency options.",
     image: "/images/slide-investment.webp",
     alt: "International financial district at sunset",
     href: "#investment",
@@ -51,7 +57,7 @@ const slides = [
     accent: "Beyond Borders.",
     body: "Explore international career and settlement opportunities through skilled immigration pathways.",
     detail:
-      "Professional profile evaluation, eligibility assessment and permanent residency pathway guidance.",
+      "Professional profile evaluation, points-based immigration guidance and permanent residency pathway guidance.",
     image: "/images/slide-skilled.webp",
     alt: "Skilled engineering professionals reviewing plans in an office",
     href: "#skilled",
@@ -62,7 +68,7 @@ const slides = [
     accent: "Your Future. Your World.",
     body: "We help students explore international education opportunities and take the next step towards achieving their academic and professional ambitions.",
     detail:
-      "University admissions, scholarships and student visas for China, the UK, Canada, Australia, the USA and Europe.",
+      "University and college admissions, scholarships and student visa guidance.",
     image: "/images/slide-study.webp",
     alt: "International university students on a British campus",
     href: "#study",
@@ -84,12 +90,13 @@ export default function HeroCarousel() {
       window.matchMedia("(prefers-reduced-motion: reduce)").matches
     )
       return;
-    const timer = window.setInterval(
+    // the overview slide has the most to read, so it stays longer
+    const timer = window.setTimeout(
       () => setIndex((current) => (current + 1) % slides.length),
-      8500,
+      index === 0 ? 14000 : 8500,
     );
-    return () => window.clearInterval(timer);
-  }, [paused, hovered, focused]);
+    return () => window.clearTimeout(timer);
+  }, [index, paused, hovered, focused]);
   return (
     <section
       className="hero-carousel"
@@ -134,33 +141,51 @@ export default function HeroCarousel() {
             </div>
             <div className="slide-overlay" />
             <div className="container slide-content">
-              <div className="slide-copy">
-                <div className="slide-kicker">
-                  <span /> {slide.category}
+              {i === 0 ? (
+                <div className="overview">
+                  <p className="overview-tagline">Ambition Knows No Borders.</p>
+                  <h1>{slide.heading}</h1>
+                  <ul className="overview-services">
+                    {divisions.map((division, n) => {
+                      const Icon = serviceIcons[n];
+                      return (
+                        <li key={division.id}>
+                          <a href={`#${division.id}`}>
+                            <Icon size={26} strokeWidth={1.6} aria-hidden="true" />
+                            <strong>{division.title}</strong>
+                            <span>{division.tagline}</span>
+                          </a>
+                        </li>
+                      );
+                    })}
+                  </ul>
+                  <div className="slide-actions">
+                    <a className="button button-gold" href="#consultation">
+                      Book a Consultation <ArrowUpRight size={20} />
+                    </a>
+                  </div>
                 </div>
-                {i === 0 ? (
-                  <h1>
-                    {slide.heading}
-                    <br /> <strong>{slide.accent}</strong>
-                  </h1>
-                ) : (
+              ) : (
+                <div className="slide-copy">
+                  <div className="slide-kicker">
+                    <span /> {slide.category}
+                  </div>
                   <h2>
                     {slide.heading}
                     <br /> <strong>{slide.accent}</strong>
                   </h2>
-                )}
-                <p className="slide-intro">{slide.body}</p>
-                {slide.detail && <p className="slide-detail">{slide.detail}</p>}
-                <div className="slide-actions">
-                  <a className="button button-gold" href="#consultation">
-                    Book a Consultation <ArrowUpRight size={20} />
-                  </a>
-                  <a className="button button-outline" href={slide.href}>
-                    {i === 0 ? "Explore Our Services" : "Explore this service"}{" "}
-                    <ArrowDown size={17} />
-                  </a>
+                  <p className="slide-intro">{slide.body}</p>
+                  <p className="slide-detail">{slide.detail}</p>
+                  <div className="slide-actions">
+                    <a className="button button-gold" href="#consultation">
+                      Book a Consultation <ArrowUpRight size={20} />
+                    </a>
+                    <a className="button button-outline" href={slide.href}>
+                      Explore this service <ArrowDown size={17} />
+                    </a>
+                  </div>
                 </div>
-              </div>
+              )}
             </div>
           </article>
         ))}

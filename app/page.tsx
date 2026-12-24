@@ -1,15 +1,14 @@
 import Image from "next/image";
 import {
   ArrowRight,
-  ArrowUpRight,
   BadgeCheck,
+  Globe2,
+  Handshake,
+  ArrowUpRight,
   BriefcaseBusiness,
-  CheckCircle2,
   ClipboardCheck,
   Compass,
-  Globe2,
   GraduationCap,
-  Handshake,
   HeartHandshake,
   Landmark,
   Mail,
@@ -22,20 +21,14 @@ import {
 } from "lucide-react";
 import Header from "../components/Header";
 import Footer from "../components/Footer";
+import Swoosh from "../components/Swoosh";
 import HeroCarousel from "../components/HeroCarousel";
 import Consultation from "../components/Consultation";
 import DestinationExplorer from "../components/DestinationExplorer";
-import { divisions, values, steps, faqs } from "./home-content";
+import { divisions, scholarships, mission, coreValues, values, steps, faqs } from "./home-content";
 
 const serviceIcons = [BriefcaseBusiness, Landmark, UsersRound, GraduationCap];
-const valueIcons = [
-  Compass,
-  Globe2,
-  UsersRound,
-  ShieldCheck,
-  HeartHandshake,
-  Handshake,
-];
+const valueIcons = [Compass, Globe2, UsersRound, ShieldCheck, HeartHandshake, Handshake];
 const processIcons = [
   MessagesSquare,
   Mail,
@@ -50,62 +43,8 @@ export default function Home() {
       <Header />
       <main id="main-content">
         <HeroCarousel />
-        <section className="pathways" aria-label="Aarez Global core divisions">
-          <div className="container pathways-inner">
-            {divisions.map((division, index) => {
-              const Icon = serviceIcons[index];
-              return (
-                <a href={`#${division.id}`} key={division.id}>
-                  <span className="pathway-icon">
-                    <Icon size={29} strokeWidth={1.6} />
-                  </span>
-                  <span>
-                    <strong>{division.title}</strong>
-                    <small>
-                      {
-                        [
-                          "Entrepreneur pathways",
-                          "Residency & citizenship",
-                          "Professional mobility",
-                          "Admissions & student visas",
-                        ][index]
-                      }
-                    </small>
-                  </span>
-                  <ArrowUpRight size={18} className="pathway-arrow" />
-                </a>
-              );
-            })}
-          </div>
-        </section>
-        <section className="audience-section" aria-labelledby="audience-title">
-          <div className="container">
-            <div className="audience-head">
-              <h2 id="audience-title">Who we advise</h2>
-            </div>
-            <ul className="audience-panels">
-              {[
-                ["/images/slide-business.webp", "Entrepreneurs and business owners", "Entrepreneur programmes and establishing a business abroad.", "#business"],
-                ["/images/slide-investment.webp", "Investors and families", "Residency and citizenship by investment, where available.", "#investment"],
-                ["/images/slide-skilled.webp", "Executives and professionals", "Points-based and permanent residency pathways.", "#skilled"],
-              ].map(([image, title, text, href]) => (
-                <li key={title}>
-                  <a href={href}>
-                    <Image unoptimized src={image} alt="" fill sizes="(max-width: 800px) 100vw, 33vw" />
-                    <span className="audience-copy">
-                      <strong>{title}</strong>
-                      <span>{text}</span>
-                    </span>
-                    <span className="audience-arrow" aria-hidden="true">
-                      <ArrowUpRight size={20} />
-                    </span>
-                  </a>
-                </li>
-              ))}
-            </ul>
-          </div>
-        </section>
         <section className="section about-section" id="about">
+          <Swoosh from="photo" />
           <div className="container about-grid">
             <div className="about-visual">
               <div className="about-image">
@@ -125,11 +64,6 @@ export default function Home() {
                   width={140}
                   height={39}
                 />
-                <span>
-                  Connecting people,
-                  <br />
-                  education and businesses.
-                </span>
               </div>
               <div className="about-pattern" aria-hidden="true" />
             </div>
@@ -141,21 +75,19 @@ export default function Home() {
                 Who <span>We Are</span>
               </h2>
               <p className="lead">
-                Aarez Global is an immigration, business and global
-                mobility consultancy dedicated to connecting people with
+                Aarez Global is an international education, immigration and
+                global mobility consultancy dedicated to connecting people with
                 opportunities around the world.
               </p>
               <p>
-                At Aarez Global, we believe that opportunities should have no
-                boundaries. We assist entrepreneurs, investors,
-                professionals, families, students and corporate organisations in exploring
-                international opportunities through professional guidance,
-                personalised solutions and comprehensive consultancy services.
+                We offer a diverse range of services, including international
+                education, scholarships, skilled migration, business and
+                investor immigration and visa assistance.
               </p>
               <p>
-                From business expansion and investment to professional mobility
-                and education, we are committed to making global
-                opportunities more accessible.
+                Our approach combines professional guidance, personalised
+                attention and a commitment to transparency, integrity and
+                service excellence.
               </p>
               <div className="mission-grid">
                 <div>
@@ -182,76 +114,126 @@ export default function Home() {
               </a>
             </div>
           </div>
-        </section>
-        <section className="section service-section" id="services">
-          <div className="container">
-            <div className="center-heading">
-              <div className="section-label">
-                <span /> WHAT WE OFFER <span />
+          <div className="container about-more">
+            <div>
+              <h3 className="about-subhead">We strive to</h3>
+              <ul className="strive-list">
+                {mission.map((item) => (
+                  <li key={item}>{item}</li>
+                ))}
+              </ul>
+            </div>
+            <div>
+              <h3 className="about-subhead">Our Core Values</h3>
+              <div className="values-list">
+                {coreValues.map((value) => (
+                  <span key={value}>
+                    <BadgeCheck size={17} />
+                    {value}
+                  </span>
+                ))}
               </div>
-              <h2>
-                Our <span>Services</span>
-              </h2>
-              <p>
-                Aarez Global provides professional consultancy and guidance in
-                business migration, investment
-                migration, skilled immigration and study abroad.
-              </p>
-            </div>
-            <div className="service-grid">
-              {divisions.map((division, index) => {
-                const Icon = serviceIcons[index];
-                return (
-                  <article
-                    key={division.id}
-                    className="service-card"
-                    id={division.id}
-                  >
-                    <div className="service-image">
-                      <Image
-                        unoptimized
-                        src={division.image}
-                        alt={division.alt}
-                        fill
-                        sizes="(max-width: 700px) 100vw, (max-width: 1000px) 50vw, 25vw"
-                      />
-                      <div className="service-badge">
-                        <Icon size={27} strokeWidth={1.6} />
-                      </div>
-                    </div>
-                    <div className="service-card-body">
-                      <h3>{division.title}</h3>
-                      <p className="service-tagline">{division.tagline}</p>
-                      <p>{division.description}</p>
-                      <ul>
-                        {division.features.map((feature) => (
-                          <li key={feature}>
-                            <CheckCircle2 size={15} />
-                            {feature}
-                          </li>
-                        ))}
-                      </ul>
-                      <a href="#consultation" className="service-action" id={`discuss-${division.id}`}>
-                        Discuss Your Options <ArrowUpRight size={17} />
-                      </a>
-                    </div>
-                  </article>
-                );
-              })}
-            </div>
-            <div className="service-bottom">
-              <p>
-                Ready to take the next step? Book your consultation with Aarez
-                Global today.
-              </p>
-              <a className="button button-blue" href="#consultation">
-                Book a Consultation <ArrowRight size={18} />
-              </a>
             </div>
           </div>
         </section>
-        <DestinationExplorer />
+        <section className="section offer-section" id="services">
+          <Swoosh from="white" />
+          <div className="container">
+            <div className="section-head">
+              <h2>Our Services</h2>
+            </div>
+            <ul className="offer-grid">
+              {divisions.map((division, index) => {
+                const Icon = serviceIcons[index];
+                return (
+                  <li key={division.id}>
+                    <a href={`#${division.id}`}>
+                      <span className="offer-image">
+                        <Image unoptimized src={division.image} alt={division.alt} fill sizes="(max-width: 600px) 100vw, (max-width: 1000px) 50vw, 25vw" />
+                      </span>
+                      <span className="offer-body">
+                        <Icon size={28} strokeWidth={1.6} aria-hidden="true" />
+                        <strong>{division.title}</strong>
+                        <em>View details <ArrowRight size={16} aria-hidden="true" /></em>
+                      </span>
+                    </a>
+                  </li>
+                );
+              })}
+            </ul>
+          </div>
+        </section>
+        <section className="audience-section" aria-labelledby="audience-title">
+          <Swoosh from="royal" />
+          <div className="container">
+            <div className="audience-head">
+              <h2 id="audience-title">Who we advise</h2>
+            </div>
+            <ul className="audience-panels">
+              {[
+                ["/images/slide-skilled.webp", "Individuals and professionals", "#skilled"],
+                ["/images/slide-study.webp", "Students and families", "#study"],
+                ["/images/slide-business.webp", "Business owners and entrepreneurs", "#business"],
+                ["/images/slide-investment.webp", "Investors", "#investment"],
+              ].map(([image, title, href]) => (
+                <li key={title}>
+                  <a href={href}>
+                    <Image unoptimized src={image} alt="" fill sizes="(max-width: 600px) 100vw, (max-width: 1000px) 50vw, 25vw" />
+                    <span className="audience-copy">
+                      <strong>{title}</strong>
+                    </span>
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </section>
+        <section className="section detail-section" aria-labelledby="detail-title">
+          <div className="container">
+            <div className="section-head">
+              <h2 id="detail-title">Service highlights</h2>
+            </div>
+            {divisions.map((division) => (
+              <article className="detail-row" id={division.id} key={division.id}>
+                <div className="detail-intro">
+                  <h3>{division.title}</h3>
+                  <p className="service-tagline">{division.tagline}</p>
+                  <p>{division.description}</p>
+                  <a className="button button-blue" href="#consultation" id={`discuss-${division.id}`}>
+                    Discuss your options <ArrowRight size={18} />
+                  </a>
+                </div>
+                <div>
+                  <ul className="detail-list">
+                    {division.features.map((feature) => (
+                      <li key={feature}>{feature}</li>
+                    ))}
+                  </ul>
+                  {division.id === "study" && (
+                    <div className="scholarship-block" id="scholarships">
+                      <h4>Scholarships: {scholarships.tagline}</h4>
+                      <p>{scholarships.description}</p>
+                      <h5>Scholarship opportunities</h5>
+                      <ul className="detail-list">
+                        {scholarships.opportunities.map((item) => (
+                          <li key={item}>{item}</li>
+                        ))}
+                      </ul>
+                      <h5>Our assistance</h5>
+                      <ul className="detail-list">
+                        {scholarships.assistance.map((item) => (
+                          <li key={item}>{item}</li>
+                        ))}
+                      </ul>
+                    </div>
+                  )}
+                </div>
+              </article>
+            ))}
+          </div>
+        </section>
         <section className="why-section section" id="why-us">
+          <Swoosh from="white" />
           <div className="container why-grid">
             <div className="why-intro">
               <div className="section-label">
@@ -263,26 +245,6 @@ export default function Home() {
               <p className="lead">
                 Your aspirations deserve the right guidance.
               </p>
-              <p>
-                Our approach combines professional guidance, personalised
-                attention and a commitment to transparency, integrity and
-                service excellence.
-              </p>
-              <div className="values-list">
-                {[
-                  "Integrity",
-                  "Professionalism",
-                  "Transparency",
-                  "Client Commitment",
-                  "Excellence",
-                  "Global Perspective",
-                ].map((value) => (
-                  <span key={value}>
-                    <BadgeCheck size={17} />
-                    {value}
-                  </span>
-                ))}
-              </div>
               <a className="button button-blue" href="#consultation">
                 Book a Consultation <ArrowRight size={18} />
               </a>
@@ -303,7 +265,9 @@ export default function Home() {
             </div>
           </div>
         </section>
+        <DestinationExplorer />
         <section className="process-section section" id="process">
+          <Swoosh from="royal" />
           <div className="container">
             <div className="center-heading">
               <div className="section-label">
@@ -338,6 +302,7 @@ export default function Home() {
           </div>
         </section>
         <section className="consultation-section section" id="consultation">
+          <Swoosh from="white" />
           <div className="consultation-atmosphere" aria-hidden="true">
             <span />
             <span />
@@ -354,8 +319,8 @@ export default function Home() {
                 Let's Make Your Global <span>Ambitions a Reality</span>
               </h2>
               <p>
-                Whether you are planning to expand a business, invest
-                internationally, relocate or study abroad, Aarez Global is ready
+                Whether you are planning to study abroad, explore immigration
+                opportunities or invest internationally, Aarez Global is ready
                 to assist.
               </p>
               <p>
@@ -375,8 +340,8 @@ export default function Home() {
                   <span>
                     <strong>Responsible guidance</strong>
                     <small>
-                      Application decisions remain with relevant authorities and
-                      institutions.
+                      All visa, immigration and admission decisions are made by
+                      the relevant authorities and institutions.
                     </small>
                   </span>
                 </div>
@@ -386,6 +351,7 @@ export default function Home() {
           </div>
         </section>
         <section className="section faq-section" id="faq">
+          <Swoosh from="royal" />
           <div className="container faq-grid">
             <div className="faq-intro">
               <div className="section-label">
@@ -394,10 +360,6 @@ export default function Home() {
               <h2>
                 Have <span>Questions?</span>
               </h2>
-              <p>
-                Find answers to frequently asked questions about Aarez Global's
-                services and getting started.
-              </p>
               <a className="button button-blue" href="#consultation">
                 Ask Our Team <ArrowRight size={18} />
               </a>

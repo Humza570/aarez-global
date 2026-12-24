@@ -113,7 +113,7 @@ export default function Consultation() {
         <p>
           {assessment
             ? "Share your profile for preliminary review by our team."
-            : "Complete the form below to request a consultation."}
+            : "Complete the form below and our team will contact you."}
         </p>
         <form className="enquiry-form" onSubmit={submit}>
           <input name="website" tabIndex={-1} autoComplete="off" aria-hidden="true" className="hp-field" />
