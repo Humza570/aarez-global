@@ -47,9 +47,9 @@ export default function Header() {
         <a className="site-logo" href="/" aria-label="Aarez Global home">
           <Image
             unoptimized
-            src="/brand-navbar.png"
-            width={480}
-            height={341}
+            src="/aarez-logo.png"
+            width={700}
+            height={195}
             alt=""
             preload
           />

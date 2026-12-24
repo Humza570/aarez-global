@@ -102,10 +102,10 @@ export default function Home() {
               <div className="about-emblem">
                 <Image
                   unoptimized
-                  src="/brand-logo.webp"
-                  alt="Aarez Global brand crest"
+                  src="/aarez-logo.png"
+                  alt="Aarez Global"
                   width={140}
-                  height={100}
+                  height={39}
                 />
                 <span>
                   Connecting people,

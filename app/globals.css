@@ -2411,3 +2411,30 @@ html { scroll-padding-top: calc(var(--compact-nav-height) + 12px); }
 @media (prefers-reduced-motion: reduce) {
   .header-inner, .site-logo img { transition: none; }
 }
+
+/* Horizontal Aarez Global wordmark. */
+.site-logo img {
+  width: clamp(180px, 18vw, 250px);
+  height: auto;
+  max-width: none;
+  transition: width .35s cubic-bezier(.22,.61,.36,1);
+}
+.header.is-scrolled .site-logo img {
+  width: clamp(155px, 15vw, 205px);
+  height: auto;
+  max-width: none;
+}
+.redesigned-footer .footer-identity img {
+  width: 220px;
+  max-width: 100%;
+  padding: 9px 12px;
+  border-radius: 8px;
+  background: #fff;
+}
+@media (max-width: 460px) {
+  .site-logo img { width: clamp(150px, 52vw, 210px); }
+  .header.is-scrolled .site-logo img { width: clamp(140px, 46vw, 180px); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .site-logo img { transition: none; }
+}

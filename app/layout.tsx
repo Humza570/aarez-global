@@ -5,6 +5,13 @@ import FloatingActions from "../components/FloatingActions";
 import PageTransitions from "../components/PageTransitions";
 
 const siteUrl = process.env.NEXT_PUBLIC_SITE_URL;
+const shareUrl = siteUrl || "https://beta.aarezglobal.com";
+const shareImage = {
+  url: new URL("/aarez-share.jpg", shareUrl).href,
+  width: 1200,
+  height: 630,
+  alt: "Aarez Global — Your Future. Without Borders.",
+};
 const title = "Aarez Global | Study Abroad & Immigration Consultants";
 const description =
   "Explore study abroad, student visas, skilled immigration, business and investment migration with Aarez Global. Book a personalised consultation.";
@@ -21,27 +28,16 @@ export const metadata: Metadata = {
     type: "website",
     siteName: "Aarez Global",
     locale: "en_GB",
-    ...(siteUrl
-      ? {
-          url: siteUrl,
-          images: [
-            {
-              url: "/images/hero.webp",
-              width: 1536,
-              height: 1024,
-              alt: "International travellers in a contemporary airport",
-            },
-          ],
-        }
-      : {}),
+    url: shareUrl,
+    images: [shareImage],
   },
   twitter: {
     card: "summary_large_image",
     title,
     description,
-    ...(siteUrl ? { images: ["/images/hero.webp"] } : {}),
+    images: [shareImage],
   },
-  icons: { icon: "/brand-crest.png" },
+  icons: { icon: "/aarez-icon.png" },
 };
 
 export default function RootLayout({
@@ -52,9 +48,8 @@ export default function RootLayout({
     "@type": "Organization",
     name: "Aarez Global",
     description,
-    ...(siteUrl
-      ? { url: siteUrl, logo: new URL("/brand-crest.png", siteUrl).toString() }
-      : {}),
+    url: shareUrl,
+    logo: new URL("/aarez-logo.png", shareUrl).href,
   };
   const website = {
     "@context": "https://schema.org",
@@ -84,4 +79,3 @@ export default function RootLayout({
     </html>
   );
 }
-

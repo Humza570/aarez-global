@@ -23,10 +23,10 @@ export default function Footer() {
           <a href="/" aria-label="Aarez Global home">
             <Image
               unoptimized
-              src="/brand-transparent.png"
+              src="/aarez-logo.png"
               alt="Aarez Global"
-              width={1536}
-              height={1024}
+              width={700}
+              height={195}
             />
           </a>
           <p>
@@ -107,4 +107,3 @@ export default function Footer() {
     </footer>
   );
 }
-
