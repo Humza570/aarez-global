@@ -1,42 +1,5 @@
 export const divisions = [
   {
-    id: "study",
-    title: "Study Abroad & Student Visas",
-    tagline: "Your Education. Your Future. Your World.",
-    description:
-      "We help students explore international education opportunities and take the next step towards achieving their academic and professional ambitions.",
-    image: "/images/study.webp",
-    alt: "International students walking through a university campus",
-    features: [
-      "University and college admissions",
-      "Undergraduate and postgraduate programmes",
-      "PhD and research opportunities",
-      "Course and university selection",
-      "Admission application assistance",
-      "Student visa guidance",
-      "Documentation support",
-      "Pre-departure guidance",
-    ],
-  },
-  {
-    id: "skilled",
-    title: "Skilled Immigration",
-    tagline: "Build Your Future Beyond Borders.",
-    description:
-      "Explore international career and settlement opportunities through skilled immigration pathways.",
-    image: "/images/skilled.webp",
-    alt: "Skilled professional working in an engineering office",
-    features: [
-      "Skilled immigration assessment",
-      "Professional profile evaluation",
-      "Eligibility assessment",
-      "Points-based immigration guidance",
-      "Documentation assistance",
-      "Permanent residency pathway guidance",
-      "Application support",
-    ],
-  },
-  {
     id: "business",
     title: "Business Migration",
     tagline: "Think Global.",
@@ -44,13 +7,7 @@ export const divisions = [
       "We assist entrepreneurs and business professionals in exploring international business immigration opportunities.",
     image: "/images/business.webp",
     alt: "Entrepreneurs discussing international business opportunities",
-    features: [
-      "Business immigration pathways",
-      "Entrepreneur programmes",
-      "Business establishment guidance",
-      "International business mobility",
-      "Corporate immigration consultancy",
-    ],
+    features: ["Business immigration pathways", "Entrepreneur programmes", "Business establishment guidance", "International business mobility", "Corporate immigration consultancy"],
   },
   {
     id: "investment",
@@ -60,12 +17,27 @@ export const divisions = [
       "We assist investors in exploring international investment and migration opportunities, including residency and citizenship by investment, where available.",
     image: "/images/investment.webp",
     alt: "Modern international financial district beside the water",
-    features: [
-      "Investor immigration options",
-      "Investment-based residency options",
-      "Citizenship by investment, where available",
-      "Preliminary pathway assessment",
-    ],
+    features: ["Investor immigration options", "Investment-based residency", "Citizenship by investment, where available", "Preliminary pathway assessment", "Documentation assistance"],
+  },
+  {
+    id: "skilled",
+    title: "Skilled Immigration",
+    tagline: "Build Your Future Beyond Borders.",
+    description:
+      "Explore international career and settlement opportunities through skilled immigration pathways.",
+    image: "/images/skilled.webp",
+    alt: "Skilled professional working in an engineering office",
+    features: ["Professional profile evaluation", "Eligibility assessment", "Points-based immigration guidance", "Permanent residency pathways", "Documentation and application support"],
+  },
+  {
+    id: "study",
+    title: "Study Abroad & Student Visas",
+    tagline: "Your Education. Your Future. Your World.",
+    description:
+      "We help students explore international education opportunities and take the next step towards achieving their academic and professional ambitions.",
+    image: "/images/study.webp",
+    alt: "International students walking through a university campus",
+    features: ["University and college admissions", "Course and university selection", "Scholarship guidance", "Student visa guidance", "Pre-departure support"],
   },
 ] as const;
 
@@ -73,7 +45,7 @@ export const values = [
   {
     title: "Comprehensive Services",
     description:
-      "A wide range of international education, immigration and investment solutions under one roof.",
+      "Business, investment and skilled migration guidance, with study abroad support, under one roof.",
   },
   {
     title: "Multiple Destinations",
@@ -137,19 +109,14 @@ export const steps = [
 
 export const faqs = [
   {
-    question: "Which countries does Aarez Global cover?",
+    question: "Do you provide business migration services?",
     answer:
-      "We provide consultancy across multiple destinations, including the UK, Australia, Canada, USA and Europe, depending on the service and available programmes.",
+      "Yes. We assist entrepreneurs and business professionals in exploring business immigration and entrepreneur programmes.",
   },
   {
-    question: "Do you assist with international university admissions?",
+    question: "Do you provide investment migration services?",
     answer:
-      "Yes. We provide guidance on university selection, admission applications, documentation and student visa processes.",
-  },
-  {
-    question: "Do you provide scholarship assistance?",
-    answer:
-      "Yes. We help students explore suitable scholarship opportunities and guide them through the application process.",
+      "Yes. We help investors explore residency and citizenship by investment, where available.",
   },
   {
     question: "Which countries do you cover for skilled immigration?",
@@ -157,9 +124,14 @@ export const faqs = [
       "Our key intended destinations for skilled immigration are Canada and Australia, subject to current programme availability and eligibility.",
   },
   {
-    question: "Do you provide business and investment migration services?",
+    question: "Do you assist with international university admissions?",
     answer:
-      "Yes. We assist clients in exploring business and investment migration opportunities, including residency and citizenship by investment where available.",
+      "Yes. We provide guidance on university selection, admission applications, scholarships, documentation and student visa processes. China is one of our major study destinations.",
+  },
+  {
+    question: "Which countries does Aarez Global cover?",
+    answer:
+      "We provide consultancy across multiple destinations, including the UK, Canada, Europe, Australia, China and the USA, depending on the service and available programmes.",
   },
   {
     question: "How can I begin the process?",

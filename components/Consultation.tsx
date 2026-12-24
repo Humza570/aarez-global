@@ -3,13 +3,15 @@
 import { useEffect, useState } from "react";
 import { ArrowUpRight, ClipboardCheck, MessageCircle } from "lucide-react";
 import { divisions } from "../app/home-content";
+import { contact } from "../app/contact";
 
 const destinations = [
   "United Kingdom",
   "Canada",
-  "Australia",
-  "United States",
   "Europe",
+  "Australia",
+  "China",
+  "United States",
   "Other / undecided",
 ];
 const education = [
@@ -35,7 +37,49 @@ export default function Consultation() {
     window.addEventListener("hashchange", sync);
     return () => window.removeEventListener("hashchange", sync);
   }, []);
+  const [sending, setSending] = useState(false);
+  const [whatsappLink, setWhatsappLink] = useState("");
   const assessment = mode === "assessment";
+
+  async function submit(event: React.FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    const form = event.currentTarget;
+    const lead = Object.fromEntries(new FormData(form)) as Record<string, string>;
+    setSending(true);
+    setMessage("");
+    setWhatsappLink("");
+    const summary = [
+      `New ${mode} enquiry`,
+      `Name: ${lead.name}`,
+      `Service: ${lead.service}`,
+      `Destination: ${lead.destination}`,
+      lead.requirements && `Requirements: ${lead.requirements}`,
+    ]
+      .filter(Boolean)
+      .join("\n");
+    const fallback = `https://wa.me/${contact.phoneHref.slice(1)}?text=${encodeURIComponent(summary)}`;
+    try {
+      const response = await fetch("/api/leads", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ ...lead, type: mode }),
+      });
+      const result = await response.json();
+      if (!response.ok) throw new Error(result.message);
+      if (result.preview) {
+        setMessage("Online delivery is not switched on yet, so nothing was sent. You can send these details on WhatsApp instead.");
+        setWhatsappLink(fallback);
+      } else {
+        setMessage("Thank you for contacting Aarez Global. Your enquiry has been received.");
+        form.reset();
+      }
+    } catch (error) {
+      setMessage(error instanceof Error && error.message ? error.message : "Your enquiry was not sent. Please try again.");
+      setWhatsappLink(fallback);
+    } finally {
+      setSending(false);
+    }
+  }
   return (
     <div className="enquiry-panel">
       <div className="form-tabs" role="group" aria-label="Enquiry type">
@@ -71,15 +115,8 @@ export default function Consultation() {
             ? "Share your profile for preliminary review by our team."
             : "Complete the form below to request a consultation."}
         </p>
-        <form
-          className="enquiry-form"
-          onSubmit={(event) => {
-            event.preventDefault();
-            setMessage(
-              "Preview only. Enquiry delivery will be enabled once the Laravel lead inbox is connected.",
-            );
-          }}
-        >
+        <form className="enquiry-form" onSubmit={submit}>
+          <input name="website" tabIndex={-1} autoComplete="off" aria-hidden="true" className="hp-field" />
           <div className="field-grid">
             <label>
               Full Name
@@ -194,15 +231,22 @@ export default function Consultation() {
             <input required type="checkbox" name="consent" /> I agree to be
             contacted about my enquiry.
           </label>
-          <button className="button button-blue form-button" type="submit">
-            {assessment
-              ? "Request Preliminary Assessment"
-              : "Request a Consultation"}{" "}
+          <button className="button button-blue form-button" type="submit" disabled={sending}>
+            {sending
+              ? "Sending…"
+              : assessment
+                ? "Request Preliminary Assessment"
+                : "Request a Consultation"}{" "}
             <ArrowUpRight size={19} />
           </button>
           <p className="form-status" role="status">
             {message}
           </p>
+          {whatsappLink && (
+            <a className="button button-gold" href={whatsappLink} target="_blank" rel="noopener noreferrer">
+              Send on WhatsApp <ArrowUpRight size={18} />
+            </a>
+          )}
         </form>
       </div>
     </div>

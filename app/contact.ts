@@ -17,5 +17,5 @@ export const socialProfiles = [
 ];
 
 
-export const whatsappMessage = "Hello Aarez Global, I would like to enquire about your international education and immigration services. Could you please guide me regarding the available options and consultation process? Thank you.";
+export const whatsappMessage = "Hello Aarez Global, I would like to enquire about your business migration, investment and immigration services. Could you please guide me regarding the available options and consultation process? Thank you.";
 export const whatsappHref = `https://wa.me/${contact.phoneHref.slice(1)}?text=${encodeURIComponent(whatsappMessage)}`;

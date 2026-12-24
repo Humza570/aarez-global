@@ -30,8 +30,8 @@ export default function Footer() {
             />
           </a>
           <p>
-            Connecting people, education, businesses and opportunities across
-            borders.
+            Connecting businesses, investors, professionals and students with
+            opportunities across borders.
           </p>
           <div className="footer-social">
             {socialProfiles.map(({ name, icon: Icon, href }) =>

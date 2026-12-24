@@ -4,7 +4,6 @@ import {
   ArrowUpRight,
   BadgeCheck,
   BriefcaseBusiness,
-  Building2,
   CheckCircle2,
   ClipboardCheck,
   Compass,
@@ -12,6 +11,7 @@ import {
   GraduationCap,
   Handshake,
   HeartHandshake,
+  Landmark,
   Mail,
   MapPin,
   MessagesSquare,
@@ -27,7 +27,7 @@ import Consultation from "../components/Consultation";
 import DestinationExplorer from "../components/DestinationExplorer";
 import { divisions, values, steps, faqs } from "./home-content";
 
-const serviceIcons = [GraduationCap, UsersRound, BriefcaseBusiness, Building2];
+const serviceIcons = [BriefcaseBusiness, Landmark, UsersRound, GraduationCap];
 const valueIcons = [
   Compass,
   Globe2,
@@ -44,15 +44,6 @@ const processIcons = [
   BriefcaseBusiness,
   HeartHandshake,
 ];
-const scholarships = [
-  "Fully funded scholarships",
-  "Partially funded scholarships",
-  "Merit-based scholarships",
-  "Government scholarships",
-  "University-specific scholarships",
-  "Research and postgraduate funding",
-];
-
 export default function Home() {
   return (
     <>
@@ -73,10 +64,10 @@ export default function Home() {
                     <small>
                       {
                         [
-                          "Education & scholarships",
-                          "Professional mobility",
                           "Entrepreneur pathways",
                           "Residency & citizenship",
+                          "Professional mobility",
+                          "Admissions & student visas",
                         ][index]
                       }
                     </small>
@@ -85,6 +76,33 @@ export default function Home() {
                 </a>
               );
             })}
+          </div>
+        </section>
+        <section className="audience-section" aria-labelledby="audience-title">
+          <div className="container">
+            <div className="audience-head">
+              <h2 id="audience-title">Who we advise</h2>
+            </div>
+            <ul className="audience-panels">
+              {[
+                ["/images/slide-business.webp", "Entrepreneurs and business owners", "Entrepreneur programmes and establishing a business abroad.", "#business"],
+                ["/images/slide-investment.webp", "Investors and families", "Residency and citizenship by investment, where available.", "#investment"],
+                ["/images/slide-skilled.webp", "Executives and professionals", "Points-based and permanent residency pathways.", "#skilled"],
+              ].map(([image, title, text, href]) => (
+                <li key={title}>
+                  <a href={href}>
+                    <Image unoptimized src={image} alt="" fill sizes="(max-width: 800px) 100vw, 33vw" />
+                    <span className="audience-copy">
+                      <strong>{title}</strong>
+                      <span>{text}</span>
+                    </span>
+                    <span className="audience-arrow" aria-hidden="true">
+                      <ArrowUpRight size={20} />
+                    </span>
+                  </a>
+                </li>
+              ))}
+            </ul>
           </div>
         </section>
         <section className="section about-section" id="about">
@@ -123,20 +141,20 @@ export default function Home() {
                 Who <span>We Are</span>
               </h2>
               <p className="lead">
-                Aarez Global is an international education, immigration and
-                global mobility consultancy dedicated to connecting people with
+                Aarez Global is an immigration, business and global
+                mobility consultancy dedicated to connecting people with
                 opportunities around the world.
               </p>
               <p>
                 At Aarez Global, we believe that opportunities should have no
-                boundaries. We assist individuals, families, students,
-                entrepreneurs and corporate organisations in exploring
+                boundaries. We assist entrepreneurs, investors,
+                professionals, families, students and corporate organisations in exploring
                 international opportunities through professional guidance,
                 personalised solutions and comprehensive consultancy services.
               </p>
               <p>
-                From educational aspirations to international mobility and
-                business expansion, we are committed to making global
+                From business expansion and investment to professional mobility
+                and education, we are committed to making global
                 opportunities more accessible.
               </p>
               <div className="mission-grid">
@@ -176,8 +194,8 @@ export default function Home() {
               </h2>
               <p>
                 Aarez Global provides professional consultancy and guidance in
-                international education, scholarships, skilled immigration,
-                business migration and investment migration.
+                business migration, investment
+                migration, skilled immigration and study abroad.
               </p>
             </div>
             <div className="service-grid">
@@ -213,7 +231,7 @@ export default function Home() {
                           </li>
                         ))}
                       </ul>
-                      <a href="#consultation" className="service-action">
+                      <a href="#consultation" className="service-action" id={`discuss-${division.id}`}>
                         Discuss Your Options <ArrowUpRight size={17} />
                       </a>
                     </div>
@@ -228,52 +246,6 @@ export default function Home() {
               </p>
               <a className="button button-blue" href="#consultation">
                 Book a Consultation <ArrowRight size={18} />
-              </a>
-            </div>
-          </div>
-        </section>
-        <section className="scholarship-section">
-          <div className="container scholarship-grid">
-            <div className="scholarship-visual">
-              <Image
-                unoptimized
-                src="/images/slide-study.webp"
-                alt="Students on a university campus"
-                fill
-                sizes="(max-width: 800px) 100vw, 44vw"
-              />
-              <div className="scholarship-visual-label">
-                <GraduationCap size={25} />
-                <span>Scholarship Guidance</span>
-              </div>
-            </div>
-            <div className="scholarship-content">
-              <div className="section-label">
-                <span /> STUDY ABROAD
-              </div>
-              <h2>
-                Making Global Education <span>More Accessible</span>
-              </h2>
-              <p>
-                We guide students in exploring international scholarships and
-                funding opportunities that can help make their educational
-                ambitions achievable.
-              </p>
-              <ul className="scholarship-list">
-                {scholarships.map((item) => (
-                  <li key={item}>
-                    <CheckCircle2 size={17} />
-                    {item}
-                  </li>
-                ))}
-              </ul>
-              <p>
-                Our assistance includes scholarship identification, eligibility
-                assessment, application guidance, documentation assistance and
-                personalised scholarship guidance.
-              </p>
-              <a className="button button-blue" href="#assessment">
-                Request Eligibility Assessment <ArrowUpRight size={18} />
               </a>
             </div>
           </div>
@@ -382,8 +354,8 @@ export default function Home() {
                 Let's Make Your Global <span>Ambitions a Reality</span>
               </h2>
               <p>
-                Whether you are planning to study abroad, explore immigration
-                opportunities or invest internationally, Aarez Global is ready
+                Whether you are planning to expand a business, invest
+                internationally, relocate or study abroad, Aarez Global is ready
                 to assist.
               </p>
               <p>

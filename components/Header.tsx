@@ -14,11 +14,11 @@ import { divisions } from "../app/home-content";
 const destinations = [
   "United Kingdom",
   "Canada",
-  "Australia",
-  "United States",
   "Europe",
+  "Australia",
+  "China",
+  "United States",
 ];
-const resources = ["News & Updates", "FAQs", "Our Partners"];
 
 export default function Header() {
   const [open, setOpen] = useState(false);
@@ -79,9 +79,9 @@ export default function Header() {
           >
             Home
           </a>
-          <span className="nav-item" aria-disabled="true">
+          <a href="#about" onClick={closeMenu}>
             About Us
-          </span>
+          </a>
           <div className="nav-dropdown">
             <button
               type="button"
@@ -93,10 +93,10 @@ export default function Header() {
             {dropdown === "services" && (
               <div className="dropdown-panel">
                 {divisions.map((item) => (
-                  <span aria-disabled="true" key={item.id}>
+                  <a href={`#${item.id}`} key={item.id} onClick={closeMenu}>
                     {item.title}
                     <ChevronRight size={14} />
-                  </span>
+                  </a>
                 ))}
               </div>
             )}
@@ -112,36 +112,29 @@ export default function Header() {
             {dropdown === "destinations" && (
               <div className="dropdown-panel">
                 {destinations.map((name) => (
-                  <span aria-disabled="true" key={name}>
+                  <a
+                    href="#destinations"
+                    key={name}
+                    onClick={() => {
+                      window.dispatchEvent(
+                        new CustomEvent("aarez:destination", { detail: name }),
+                      );
+                      closeMenu();
+                    }}
+                  >
                     {name}
                     <ChevronRight size={14} />
-                  </span>
+                  </a>
                 ))}
               </div>
             )}
           </div>
-          <div className="nav-dropdown">
-            <button
-              type="button"
-              aria-expanded={dropdown === "resources"}
-              onClick={() => toggle("resources")}
-            >
-              Resources <ChevronDown size={14} />
-            </button>
-            {dropdown === "resources" && (
-              <div className="dropdown-panel">
-                {resources.map((name) => (
-                  <span aria-disabled="true" key={name}>
-                    {name}
-                    <ChevronRight size={14} />
-                  </span>
-                ))}
-              </div>
-            )}
-          </div>
-          <span className="nav-item" aria-disabled="true">
+          <a href="#faq" onClick={closeMenu}>
+            FAQs
+          </a>
+          <a href="#consultation" onClick={closeMenu}>
             Contact Us
-          </span>
+          </a>
           <a
             className="button button-gold mobile-consult"
             href="#consultation"

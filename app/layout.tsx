@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import "@fontsource/marcellus";
 import "./globals.css";
 import { contact } from "./contact";
 import FloatingActions from "../components/FloatingActions";
@@ -12,9 +13,9 @@ const shareImage = {
   height: 630,
   alt: "Aarez Global — Your Future. Without Borders.",
 };
-const title = "Aarez Global | Study Abroad & Immigration Consultants";
+const title = "Aarez Global | Business, Investment & Immigration Consultants";
 const description =
-  "Explore study abroad, student visas, skilled immigration, business and investment migration with Aarez Global. Book a personalised consultation.";
+  "Business migration, investment migration, skilled immigration and study abroad consultancy from Aarez Global. Book a personalised consultation.";
 export const metadata: Metadata = {
   metadataBase: siteUrl ? new URL(siteUrl) : undefined,
   title: { default: title, template: "%s | Aarez Global" },

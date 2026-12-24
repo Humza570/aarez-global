@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import CinematicEarth from "./CinematicEarth";
 import Image from "next/image";
 const destinations = [
@@ -10,8 +10,8 @@ const destinations = [
     region: "London, United Kingdom",
     image: "/images/uk.webp",
     description:
-      "Explore international university courses, research opportunities and possible business pathways in the United Kingdom.",
-    topics: ["Study abroad", "Business migration"],
+      "Explore possible business pathways in the United Kingdom, along with university courses and research opportunities.",
+    topics: ["Business migration", "Study abroad"],
   },
   {
     name: "Canada",
@@ -19,8 +19,17 @@ const destinations = [
     region: "Toronto, Canada",
     image: "/images/canada.webp",
     description:
-      "Discuss education, skilled professional mobility and business pathways that may be relevant to your goals in Canada.",
-    topics: ["Study abroad", "Skilled migration", "Business migration"],
+      "Discuss business pathways, skilled professional mobility and education that may be relevant to your goals in Canada.",
+    topics: ["Business migration", "Skilled migration", "Study abroad"],
+  },
+  {
+    name: "Europe",
+    location: [2.3522, 48.8566] as [number, number],
+    region: "Paris, France",
+    image: "/images/europe.webp",
+    description:
+      "Discuss business, investment and study pathways across Europe, subject to the requirements of individual countries.",
+    topics: ["Business migration", "Investment migration", "Study abroad"],
   },
   {
     name: "Australia",
@@ -28,8 +37,17 @@ const destinations = [
     region: "Sydney, Australia",
     image: "/images/australia.webp",
     description:
-      "Explore education and potential skilled migration opportunities based on your background, qualifications and current requirements.",
-    topics: ["Study abroad", "Skilled migration"],
+      "Explore potential skilled migration and education opportunities based on your background, qualifications and current requirements.",
+    topics: ["Skilled migration", "Study abroad"],
+  },
+  {
+    name: "China",
+    location: [116.4074, 39.9042] as [number, number],
+    region: "Beijing, China",
+    image: "/images/china.svg",
+    description:
+      "One of our major study destinations. Explore university admissions, scholarship options and student visa guidance for China.",
+    topics: ["Study abroad"],
   },
   {
     name: "United States",
@@ -40,15 +58,6 @@ const destinations = [
       "Explore university selection, undergraduate and postgraduate study, research options and student visa guidance.",
     topics: ["Study abroad"],
   },
-  {
-    name: "Europe",
-    location: [2.3522, 48.8566] as [number, number],
-    region: "Paris, France",
-    image: "/images/europe.webp",
-    description:
-      "Discuss study, business and investment pathways across Europe, subject to the requirements of individual countries.",
-    topics: ["Study abroad", "Business migration", "Investment migration"],
-  },
 ];
 export default function DestinationExplorer() {
   const [selected, setSelected] = useState(0);
@@ -56,6 +65,17 @@ export default function DestinationExplorer() {
   const requestFlight = (index: number) =>
     setFlight((current) => ({ index, requestId: current.requestId + 1 }));
   const destination = destinations[selected];
+  useEffect(() => {
+    // lets the header menu open a particular destination
+    const pick = (event: Event) => {
+      const index = destinations.findIndex(
+        (item) => item.name === (event as CustomEvent<string>).detail,
+      );
+      if (index >= 0) requestFlight(index);
+    };
+    window.addEventListener("aarez:destination", pick);
+    return () => window.removeEventListener("aarez:destination", pick);
+  }, []);
   return (
     <section
       className="destination-section section"
@@ -135,6 +155,11 @@ export default function DestinationExplorer() {
             </article>
           </div>
         </div>
+        <p className="destination-more">
+          Business and investment enquiries also cover Turkey, Malaysia, the
+          Caribbean States, Azerbaijan and Singapore, subject to programme
+          availability.
+        </p>
       </div>
     </section>
   );
