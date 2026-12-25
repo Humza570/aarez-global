@@ -1,6 +1,7 @@
 "use client";
 
 import Image from "next/image";
+import { usePathname } from "next/navigation";
 import {
   ArrowUpRight,
   ChevronDown,
@@ -21,6 +22,7 @@ const destinations = [
 ];
 
 export default function Header() {
+  const pathname = usePathname();
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   useEffect(() => {
@@ -74,12 +76,16 @@ export default function Header() {
           <a
             href="/"
             className="nav-home"
-            aria-current="page"
+            aria-current={pathname === "/" ? "page" : undefined}
             onClick={closeMenu}
           >
             Home
           </a>
-          <a href="#about" onClick={closeMenu}>
+          <a
+            href="/about"
+            aria-current={pathname === "/about" ? "page" : undefined}
+            onClick={closeMenu}
+          >
             About Us
           </a>
           <div className="nav-dropdown">
@@ -93,7 +99,7 @@ export default function Header() {
             {dropdown === "services" && (
               <div className="dropdown-panel">
                 {divisions.map((item) => (
-                  <a href={`#${item.id}`} key={item.id} onClick={closeMenu}>
+                  <a href={`/#${item.id}`} key={item.id} onClick={closeMenu}>
                     {item.title}
                     <ChevronRight size={14} />
                   </a>
@@ -113,9 +119,11 @@ export default function Header() {
               <div className="dropdown-panel">
                 {destinations.map((name) => (
                   <a
-                    href="#destinations"
+                    href="/#destinations"
                     key={name}
                     onClick={() => {
+                      // read by the home page when coming from another page
+                      if (pathname !== "/") sessionStorage.setItem("aarez:destination", name);
                       window.dispatchEvent(
                         new CustomEvent("aarez:destination", { detail: name }),
                       );
@@ -129,15 +137,15 @@ export default function Header() {
               </div>
             )}
           </div>
-          <a href="#faq" onClick={closeMenu}>
+          <a href="/#faq" onClick={closeMenu}>
             FAQs
           </a>
-          <a href="#consultation" onClick={closeMenu}>
+          <a href="/#consultation" onClick={closeMenu}>
             Contact Us
           </a>
           <a
             className="button button-gold mobile-consult"
-            href="#consultation"
+            href="/#consultation"
             onClick={closeMenu}
           >
             Book a Consultation <ArrowUpRight size={17} />
@@ -145,7 +153,7 @@ export default function Header() {
         </nav>
         <a
           className="button button-blue header-cta"
-          href="#consultation"
+          href="/#consultation"
           onClick={closeMenu}
         >
           Book a Consultation <ArrowUpRight size={18} />

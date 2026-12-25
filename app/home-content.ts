@@ -191,3 +191,20 @@ export const faqs = [
       "No. All visa, immigration and admission decisions are made by the relevant authorities and institutions. We provide professional guidance and application assistance but cannot guarantee outcomes.",
   },
 ] as const;
+
+export const chairman = {
+  name: "Mr. Junaid Ahmed",
+  role: "Chairman, Aarez Global",
+  message: [
+    "At Aarez Global, we believe that every ambition deserves an opportunity and every journey deserves the right guidance.",
+    "The world offers immense possibilities in education, immigration, business and investment. Our vision is to help individuals, families and organisations explore these opportunities with confidence and clarity.",
+    "We are committed to building an organisation founded on trust, integrity, professionalism and a genuine understanding of our clients' aspirations.",
+    "International decisions can shape lives, careers and businesses. We therefore strive to provide responsible guidance, personalised solutions and professional support at every stage.",
+    "Thank you for placing your trust in Aarez Global. We look forward to being part of your journey towards a world of possibilities.",
+  ],
+} as const;
+
+export const leadership = [
+  { name: "Mr. Junaid Ahmed", role: "Chairman" },
+  { name: "Mr. Satwat But", role: "Chief Executive Officer (CEO)" },
+] as const;

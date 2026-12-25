@@ -63,6 +63,11 @@ export default function DestinationExplorer() {
       if (index >= 0) requestFlight(index);
     };
     window.addEventListener("aarez:destination", pick);
+    const saved = sessionStorage.getItem("aarez:destination");
+    if (saved) {
+      sessionStorage.removeItem("aarez:destination");
+      pick(new CustomEvent("aarez:destination", { detail: saved }));
+    }
     return () => window.removeEventListener("aarez:destination", pick);
   }, []);
   return (

@@ -25,6 +25,11 @@ const groups: [string, string?][] = [
   [".enquiry-panel", "right"],
   [".faq-intro > *", "left"],
   [".faq-list > details"],
+  [".who-copy > *", "left"],
+  [".who-photo", "right"],
+  [".charter-row"],
+  [".letter-grid > figure", "left"],
+  [".letter-grid > div", "right"],
   [".footer-main > div"],
 ];
 

@@ -13,7 +13,7 @@ export default function Footer() {
             Book your consultation with Aarez Global today.
           </p>
         </div>
-        <a className="button button-gold" href="#consultation">
+        <a className="button button-gold" href="/#consultation">
           Book a Consultation <ArrowUpRight size={19} />
         </a>
       </div>
@@ -51,20 +51,21 @@ export default function Footer() {
         <div className="footer-links">
           <h3>Explore</h3>
           <a href="/">Home</a>
-          <a href="#about">About Us</a>
-          <a href="#services">Our Services</a>
-          <a href="#destinations">Destinations</a>
-          <a href="#process">Our Process</a>
-          <a href="#faq">FAQs</a>
+          <a href="/about">About Us</a>
+          <a href="/about#leadership">Our Leadership</a>
+          <a href="/#services">Our Services</a>
+          <a href="/#destinations">Destinations</a>
+          <a href="/#process">Our Process</a>
+          <a href="/#faq">FAQs</a>
         </div>
         <div className="footer-links">
           <h3>Our Services</h3>
           {divisions.map((item) => (
-            <a key={item.id} href={`#${item.id}`}>
+            <a key={item.id} href={`/#${item.id}`}>
               {item.title}
             </a>
           ))}
-          <a href="#assessment">Eligibility Assessment</a>
+          <a href="/#assessment">Eligibility Assessment</a>
         </div>
         <div className="footer-contact">
           <h3>Contact Us</h3>
