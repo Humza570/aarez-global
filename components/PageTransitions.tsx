@@ -10,7 +10,6 @@ const groups: [string, string?][] = [
   [".audience-panels > li"],
   [".about-visual", "left"],
   [".about-content > *", "right"],
-  [".about-more > div"],
   [".center-heading > *"],
   [".detail-intro", "left"],
   [".detail-list > div"],

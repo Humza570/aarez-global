@@ -2712,3 +2712,20 @@ main, .site-footer { overflow-x: clip; }
 .navigation a[aria-current="page"]:not(.nav-home):after { content: ""; position: absolute; left: 0; right: 0; bottom: 3px; height: 2px; background: var(--gold); }
 .about-page #who-we-are .swoosh-fill { fill: #101d45; }
 .navigation .nav-home:not([aria-current="page"]) { color: #25354a; font-weight: 700; }
+
+/* Opening banner: one brand statement, then the four services in a line. */
+.hero-slide:first-child .slide-content { align-items: center; }
+.overview h1 { max-width: none; margin: 0 0 16px; font-size: clamp(2.2rem, min(5vw, 9svh), 4.4rem); line-height: 1.08; }
+.overview-lead { margin: 0 0 28px; font-size: clamp(1.05rem, 1.8vw, 1.45rem); line-height: 1.5; color: #e3e8fb; }
+.overview-line { display: flex; flex-wrap: wrap; gap: 10px 0; margin: 0 0 8px; padding: 18px 0 0; list-style: none; border-top: 1px solid #ffffff40; }
+.overview-line li + li::before { content: "\00b7"; margin: 0 14px; color: var(--gold-light); font-weight: 800; }
+.overview-line a { color: #fff; font-size: 15px; font-weight: 700; }
+.overview-line a:hover { color: var(--gold-light); }
+.hero-slide:not(:first-child) .slide-actions { margin-top: 28px; }
+@media (max-width: 560px) {
+  .overview h1 { font-size: 2.05rem; }
+  .overview-line { display: grid; grid-template-columns: 1fr 1fr; gap: 10px 12px; }
+  .overview-line li + li::before { content: none; }
+  .overview-line a { font-size: 13.5px; }
+}
+@media (min-width: 801px) { .about-section .about-visual { min-height: 360px; } .about-section .about-content { align-self: center; } }

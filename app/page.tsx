@@ -1,7 +1,6 @@
 import Image from "next/image";
 import {
   ArrowRight,
-  BadgeCheck,
   Globe2,
   Handshake,
   ArrowUpRight,
@@ -16,7 +15,6 @@ import {
   MessagesSquare,
   Route,
   ShieldCheck,
-  Target,
   UsersRound,
 } from "lucide-react";
 import Header from "../components/Header";
@@ -25,7 +23,7 @@ import Swoosh from "../components/Swoosh";
 import HeroCarousel from "../components/HeroCarousel";
 import Consultation from "../components/Consultation";
 import DestinationExplorer from "../components/DestinationExplorer";
-import { divisions, scholarships, mission, coreValues, values, steps, faqs } from "./home-content";
+import { divisions, scholarships, values, steps, faqs } from "./home-content";
 
 const serviceIcons = [BriefcaseBusiness, Landmark, UsersRound, GraduationCap];
 const valueIcons = [Compass, Globe2, UsersRound, ShieldCheck, HeartHandshake, Handshake];
@@ -79,60 +77,9 @@ export default function Home() {
                 global mobility consultancy dedicated to connecting people with
                 opportunities around the world.
               </p>
-              <p>
-                We offer a diverse range of services, including international
-                education, scholarships, skilled migration, business and
-                investor immigration and visa assistance.
-              </p>
-              <p>
-                Our approach combines professional guidance, personalised
-                attention and a commitment to transparency, integrity and
-                service excellence.
-              </p>
-              <div className="mission-grid">
-                <div>
-                  <Target size={27} />
-                  <h3>Our Mission</h3>
-                  <p>
-                    To empower our clients with the knowledge, guidance and
-                    support needed to pursue their international ambitions.
-                  </p>
-                </div>
-                <div>
-                  <Compass size={27} />
-                  <h3>Our Vision</h3>
-                  <p>
-                    To become a trusted international consultancy recognised for
-                    connecting individuals, families and businesses with global
-                    opportunities through excellence, integrity and professional
-                    expertise.
-                  </p>
-                </div>
-              </div>
-              <a className="button button-blue" href="#consultation">
-                Speak to an Advisor <ArrowRight size={18} />
+              <a className="button button-blue" href="/about">
+                Read more about us <ArrowRight size={18} />
               </a>
-            </div>
-          </div>
-          <div className="container about-more">
-            <div>
-              <h3 className="about-subhead">We strive to</h3>
-              <ul className="strive-list">
-                {mission.map((item) => (
-                  <li key={item}>{item}</li>
-                ))}
-              </ul>
-            </div>
-            <div>
-              <h3 className="about-subhead">Our Core Values</h3>
-              <div className="values-list">
-                {coreValues.map((value) => (
-                  <span key={value}>
-                    <BadgeCheck size={17} />
-                    {value}
-                  </span>
-                ))}
-              </div>
             </div>
           </div>
         </section>
@@ -197,7 +144,6 @@ export default function Home() {
               <article className="detail-row" id={division.id} key={division.id}>
                 <div className="detail-intro">
                   <h3>{division.title}</h3>
-                  <p className="service-tagline">{division.tagline}</p>
                   <p>{division.description}</p>
                   <a className="button button-blue" href="#consultation" id={`discuss-${division.id}`}>
                     Discuss your options <ArrowRight size={18} />

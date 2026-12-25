@@ -6,25 +6,16 @@ import {
   ArrowLeft,
   ArrowRight,
   ArrowUpRight,
-  BriefcaseBusiness,
-  GraduationCap,
-  Landmark,
   Pause,
   Play,
-  UsersRound,
 } from "lucide-react";
 import { useEffect, useState } from "react";
-import { divisions } from "../app/home-content";
-
-const serviceIcons = [BriefcaseBusiness, Landmark, UsersRound, GraduationCap];
 
 const slides = [
   {
     category: "ALL SERVICES",
-    heading: "Connecting people, education and businesses across borders.",
+    heading: "Beyond Borders.",
     accent: "",
-    body: "",
-    detail: "",
     image: "/images/hero.webp",
     alt: "Two young travellers with luggage walking through a bright airport terminal",
     href: "#services",
@@ -33,9 +24,6 @@ const slides = [
     category: "BUSINESS MIGRATION",
     heading: "Think Global.",
     accent: "Business Migration.",
-    body: "We assist entrepreneurs and business professionals in exploring international business immigration opportunities.",
-    detail:
-      "Business immigration pathways, entrepreneur programmes, business establishment guidance and international business mobility.",
     image: "/images/about.webp",
     alt: "Business advisors in a boardroom meeting",
     href: "#business",
@@ -44,9 +32,6 @@ const slides = [
     category: "INVESTMENT MIGRATION",
     heading: "Invest",
     accent: "Beyond Borders.",
-    body: "We assist investors in exploring international investment opportunities, including residency and citizenship by investment, where available.",
-    detail:
-      "Investor immigration options and investment-based residency options.",
     image: "/images/slide-investment.webp",
     alt: "International financial district at sunset",
     href: "#investment",
@@ -55,9 +40,6 @@ const slides = [
     category: "SKILLED IMMIGRATION",
     heading: "Build Your Future",
     accent: "Beyond Borders.",
-    body: "Explore international career and settlement opportunities through skilled immigration pathways.",
-    detail:
-      "Professional profile evaluation, points-based immigration guidance and permanent residency pathway guidance.",
     image: "/images/slide-skilled.webp",
     alt: "Skilled engineering professionals reviewing plans in an office",
     href: "#skilled",
@@ -66,9 +48,6 @@ const slides = [
     category: "STUDY ABROAD & STUDENT VISAS",
     heading: "Your Education.",
     accent: "Your Future. Your World.",
-    body: "We help students explore international education opportunities and take the next step towards achieving their academic and professional ambitions.",
-    detail:
-      "University and college admissions, scholarships and student visa guidance.",
     image: "/images/slide-study.webp",
     alt: "International university students on a British campus",
     href: "#study",
@@ -93,7 +72,7 @@ export default function HeroCarousel() {
     // the overview slide has the most to read, so it stays longer
     const timer = window.setTimeout(
       () => setIndex((current) => (current + 1) % slides.length),
-      index === 0 ? 14000 : 8500,
+      index === 0 ? 10000 : 7000,
     );
     return () => window.clearTimeout(timer);
   }, [index, paused, hovered, focused]);
@@ -143,25 +122,32 @@ export default function HeroCarousel() {
             <div className="container slide-content">
               {i === 0 ? (
                 <div className="overview">
-                  <p className="overview-tagline">Ambition Knows No Borders.</p>
-                  <h1>{slide.heading}</h1>
-                  <ul className="overview-services">
-                    {divisions.map((division, n) => {
-                      const Icon = serviceIcons[n];
-                      return (
-                        <li key={division.id}>
-                          <a href={`#${division.id}`}>
-                            <Icon size={26} strokeWidth={1.6} aria-hidden="true" />
-                            <strong>{division.title}</strong>
-                            <span>{division.tagline}</span>
-                          </a>
-                        </li>
-                      );
-                    })}
+                  <h1>
+                    Beyond Borders.
+                    <br />
+                    Beyond Possibilities.
+                  </h1>
+                  <p className="overview-lead">
+                    Connecting ambitions with global opportunities.
+                  </p>
+                  <ul className="overview-line">
+                    {[
+                      ["Business Migration", "#business"],
+                      ["Investment Migration", "#investment"],
+                      ["Skilled Immigration", "#skilled"],
+                      ["Global Education", "#study"],
+                    ].map(([label, href]) => (
+                      <li key={href}>
+                        <a href={href}>{label}</a>
+                      </li>
+                    ))}
                   </ul>
                   <div className="slide-actions">
                     <a className="button button-gold" href="#consultation">
                       Book a Consultation <ArrowUpRight size={20} />
+                    </a>
+                    <a className="button button-outline" href="#services">
+                      Explore Our Services <ArrowDown size={17} />
                     </a>
                   </div>
                 </div>
@@ -174,8 +160,6 @@ export default function HeroCarousel() {
                     {slide.heading}
                     <br /> <strong>{slide.accent}</strong>
                   </h2>
-                  <p className="slide-intro">{slide.body}</p>
-                  <p className="slide-detail">{slide.detail}</p>
                   <div className="slide-actions">
                     <a className="button button-gold" href="#consultation">
                       Book a Consultation <ArrowUpRight size={20} />
