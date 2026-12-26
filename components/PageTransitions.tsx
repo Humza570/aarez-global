@@ -1,5 +1,6 @@
 "use client";
 import { useEffect } from "react";
+import { usePathname } from "next/navigation";
 
 /* Each group reveals its items one after another as it scrolls into view.
    [selector, direction] - direction "up" (default), "left" or "right". */
@@ -19,7 +20,6 @@ const groups: [string, string?][] = [
   [".destination-more"],
   [".why-intro > *", "left"],
   [".value-cards > article"],
-  [".process-grid > li"],
   [".consultation-copy > *", "left"],
   [".enquiry-panel", "right"],
   [".faq-intro > *", "left"],
@@ -27,13 +27,26 @@ const groups: [string, string?][] = [
   [".who-copy > *", "left"],
   [".who-photo", "right"],
   [".charter-row"],
-  [".service-index > li"],
+  [".service-directory-section h2"],
+  [".service-card-grid > li"],
+  [".service-detail-grid > section", "left"],
+  [".service-detail-grid > aside", "right"],
+  [".service-scholarship-grid > div"],
+  [".service-action-band > *"],
+  [".service-related-grid > li"],
+  [".destination-directory-grid > li"],
+  [".destination-editorial-copy", "left"],
+  [".destination-editorial-art", "right"],
+  [".destination-pathway-grid > li"],
+  [".destination-questions > details"],
+  [".destination-brief", "right"],
   [".letter-grid > figure", "left"],
   [".letter-grid > div", "right"],
   [".footer-main > div"],
 ];
 
 export default function PageTransitions() {
+  const pathname = usePathname();
   useEffect(() => {
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     const timers: number[] = [];
@@ -73,8 +86,11 @@ export default function PageTransitions() {
     return () => {
       observer.disconnect();
       timers.forEach(window.clearTimeout);
-      prepared.forEach((element) => element.classList.remove("reveal", "reveal-in", "reveal-left", "reveal-right"));
+      prepared.forEach((element) => {
+        element.classList.remove("reveal", "reveal-in", "reveal-left", "reveal-right");
+        (element as HTMLElement).style.transitionDelay = "";
+      });
     };
-  }, []);
+  }, [pathname]);
   return null;
 }

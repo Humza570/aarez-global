@@ -4,7 +4,8 @@ import Link from "next/link";
 import { ArrowRight, ArrowUpRight, BriefcaseBusiness, ChartPie, GraduationCap, IdCard } from "lucide-react";
 import Header from "../../components/Header";
 import Footer from "../../components/Footer";
-import { divisions, steps } from "../home-content";
+import ClientJourney from "../../components/ClientJourney";
+import { divisions } from "../home-content";
 
 const icons = {
   business: BriefcaseBusiness,
@@ -70,29 +71,7 @@ export default function ServicesPage() {
           </div>
         </section>
 
-        <section className="service-directory-section service-soft-band" aria-labelledby="service-process-title">
-          <div className="container">
-            <h2 id="service-process-title">What to expect</h2>
-            <ol className="service-process-grid">
-              {steps.map((step) => (
-                <li key={step.title}>
-                  <h3>{step.title}</h3>
-                  <p>{step.description}</p>
-                </li>
-              ))}
-            </ol>
-          </div>
-        </section>
-
-        <section className="container service-action-band">
-          <div>
-            <h2>Ready to take the next step?</h2>
-            <p>Discuss your goals and preferred destination with our team.</p>
-          </div>
-          <Link className="button button-gold" href="/#consultation">
-            Book a Consultation <ArrowUpRight size={18} />
-          </Link>
-        </section>
+        <ClientJourney from="white" />
       </main>
       <Footer />
     </>

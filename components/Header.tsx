@@ -11,6 +11,7 @@ import {
 } from "lucide-react";
 import { useEffect, useState } from "react";
 import { divisions } from "../app/home-content";
+import { destinations } from "../app/destination-content";
 
 const pendingResources = [
   "News & Updates",
@@ -20,14 +21,6 @@ const pendingResources = [
   "Immigration Disclaimer",
 ];
 
-const destinations = [
-  "United Kingdom",
-  "Canada",
-  "Europe",
-  "Australia",
-  "China",
-  "United States",
-];
 
 export default function Header() {
   const pathname = usePathname();
@@ -132,33 +125,28 @@ export default function Header() {
               </div>
             )}
           </div>
-          <div className="nav-dropdown">
+          <div className="nav-dropdown services-nav">
+            <a href="/destinations" aria-current={pathname === "/destinations" ? "page" : undefined} onClick={closeMenu}>
+              Destinations
+            </a>
             <button
               type="button"
+              aria-label="Toggle destination links"
               aria-expanded={dropdown === "destinations"}
               onClick={() => toggle("destinations")}
             >
-              Destinations <ChevronDown size={14} />
+              <ChevronDown size={14} aria-hidden="true" />
             </button>
             {dropdown === "destinations" && (
-              <div className="dropdown-panel">
-                {destinations.map((name) => (
-                  <a
-                    href="/#destinations"
-                    key={name}
-                    onClick={() => {
-                      // read by the home page when coming from another page
-                      if (pathname !== "/") sessionStorage.setItem("aarez:destination", name);
-                      window.dispatchEvent(
-                        new CustomEvent("aarez:destination", { detail: name }),
-                      );
-                      closeMenu();
-                    }}
-                  >
-                    {name}
-                    <ChevronRight size={14} />
-                  </a>
-                ))}
+              <div className="dropdown-panel destination-nav-panel">
+                {destinations.map(({ name, slug }) => {
+                  const href = `/destinations/${slug}`;
+                  return (
+                    <a href={href} key={slug} aria-current={pathname === href ? "page" : undefined} onClick={closeMenu}>
+                      {name}<ChevronRight size={14} aria-hidden="true" />
+                    </a>
+                  );
+                })}
               </div>
             )}
           </div>

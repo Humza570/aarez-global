@@ -74,7 +74,9 @@ export default async function ServicePage({ params }: Props) {
             <ul>
               {division.destinations.map((name) => <li key={name}>{name}</li>)}
             </ul>
-            <p>Options depend on your profile and current programme requirements.</p>
+            <p>{division.id === "business" || division.id === "investment"
+              ? "We can discuss these markets at your consultation. Programme availability is confirmed for each enquiry."
+              : "Options depend on your profile and current programme requirements."}</p>
             <Link className="service-text-link" href={assessment}>
               Request an Eligibility Assessment <ArrowRight size={16} aria-hidden="true" />
             </Link>

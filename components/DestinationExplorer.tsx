@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import CinematicEarth from "./CinematicEarth";
 import Swoosh from "./Swoosh";
 import Image from "next/image";
+import { destinations as destinationProfiles } from "../app/destination-content";
 const destinations = [
   {
     name: "United Kingdom",
@@ -54,6 +55,7 @@ export default function DestinationExplorer() {
   const requestFlight = (index: number) =>
     setFlight((current) => ({ index, requestId: current.requestId + 1 }));
   const destination = destinations[selected];
+  const profile = destinationProfiles.find((item) => item.name === destination.name);
   useEffect(() => {
     // lets the header menu open a particular destination
     const pick = (event: Event) => {
@@ -141,8 +143,8 @@ export default function DestinationExplorer() {
                     <span key={topic}>{topic}</span>
                   ))}
                 </div>
-                <a className="text-link" href="#consultation">
-                  Discuss your destination <span aria-hidden="true">↗</span>
+                <a className="text-link" href={profile ? `/destinations/${profile.slug}` : "/destinations"}>
+                  View destination profile <span aria-hidden="true">↗</span>
                 </a>
               </div>
             </article>

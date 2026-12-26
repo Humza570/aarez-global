@@ -54,7 +54,7 @@ export default function Footer() {
           <a href="/about">About Us</a>
           <a href="/about#leadership">Our Leadership</a>
           <a href="/services">Our Services</a>
-          <a href="/#destinations">Destinations</a>
+          <a href="/destinations">Destinations</a>
           <a href="/#process">Our Process</a>
           <a href="/#faq">FAQs</a>
         </div>

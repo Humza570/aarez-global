@@ -4,14 +4,13 @@ import { useEffect, useState } from "react";
 import { ArrowUpRight, ClipboardCheck, MessageCircle } from "lucide-react";
 import { divisions } from "../app/home-content";
 import { contact } from "../app/contact";
+import { destinations as destinationProfiles } from "../app/destination-content";
 
 const destinations = [
-  "United Kingdom",
-  "Canada",
-  "Europe",
-  "Australia",
-  "China",
-  "United States",
+  ...new Set([
+    ...destinationProfiles.map(({ name }) => name),
+    ...divisions.flatMap((division) => division.destinations).filter((name) => name !== "Other international destinations"),
+  ]),
   "Other / undecided",
 ];
 const education = [
@@ -35,10 +34,14 @@ export default function Consultation() {
     };
     sync();
     // a service page can hand over its service to the form
-    const wanted = new URLSearchParams(window.location.search).get("service");
+    const params = new URLSearchParams(window.location.search);
+    const wanted = params.get("service");
     const match = divisions.find((item) => item.slug === wanted);
     const select = document.querySelector<HTMLSelectElement>('select[name="service"]');
     if (match && select) select.value = match.title;
+    const destination = destinationProfiles.find(({ slug }) => slug === params.get("destination"));
+    const destinationSelect = document.querySelector<HTMLSelectElement>('select[name="destination"]');
+    if (destination && destinationSelect) destinationSelect.value = destination.name;
     window.addEventListener("hashchange", sync);
     return () => window.removeEventListener("hashchange", sync);
   }, []);

@@ -201,7 +201,7 @@ export const faqs = [
 ] as const;
 
 export const chairman = {
-  name: "Mr. Junaid Ahmed",
+  name: "Mr. Junaid Siddiqi",
   role: "Chairman, Aarez Global",
   message: [
     "We did not establish Aarez Global simply to enter the world of global mobility. We established it to make a difference.",
@@ -214,6 +214,6 @@ export const chairman = {
 } as const;
 
 export const leadership = [
-  { name: "Mr. Junaid Ahmed", role: "Chairman" },
+  { name: "Mr. Junaid Siddiqi", role: "Chairman" },
   { name: "Mr. Satwat But", role: "Chief Executive Officer (CEO)" },
 ] as const;

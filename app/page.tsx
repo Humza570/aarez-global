@@ -10,10 +10,7 @@ import {
   GraduationCap,
   HeartHandshake,
   Landmark,
-  Mail,
   MapPin,
-  MessagesSquare,
-  Route,
   ShieldCheck,
   UsersRound,
 } from "lucide-react";
@@ -23,18 +20,11 @@ import Swoosh from "../components/Swoosh";
 import HeroCarousel from "../components/HeroCarousel";
 import Consultation from "../components/Consultation";
 import DestinationExplorer from "../components/DestinationExplorer";
-import { divisions, scholarships, values, steps, faqs } from "./home-content";
+import ClientJourney from "../components/ClientJourney";
+import { divisions, scholarships, values, faqs } from "./home-content";
 
 const serviceIcons = [BriefcaseBusiness, Landmark, UsersRound, GraduationCap];
 const valueIcons = [Compass, Globe2, UsersRound, ShieldCheck, HeartHandshake, Handshake];
-const processIcons = [
-  MessagesSquare,
-  Mail,
-  ClipboardCheck,
-  Route,
-  BriefcaseBusiness,
-  HeartHandshake,
-];
 export default function Home() {
   return (
     <>
@@ -212,41 +202,7 @@ export default function Home() {
           </div>
         </section>
         <DestinationExplorer />
-        <section className="process-section section" id="process">
-          <Swoosh from="royal" />
-          <div className="container">
-            <div className="center-heading">
-              <div className="section-label">
-                <span /> HOW IT WORKS <span />
-              </div>
-              <h2>
-                Your Journey <span>Starts Here</span>
-              </h2>
-            </div>
-            <div className="journey-track">
-              <div className="journey-rail" aria-hidden="true">
-                <span />
-              </div>
-              <ol className="process-grid">
-                {steps.map((step, index) => {
-                  const Icon = processIcons[index];
-                  return (
-                    <li key={step.title}>
-                      <div className="journey-step-card">
-                        <div className="process-icon">
-                          <Icon size={26} strokeWidth={1.7} />
-                          <span>{String(index + 1).padStart(2, "0")}</span>
-                        </div>
-                        <h3>{step.title}</h3>
-                        <p>{step.description}</p>
-                      </div>
-                    </li>
-                  );
-                })}
-              </ol>
-            </div>
-          </div>
-        </section>
+        <ClientJourney from="royal" />
         <section className="consultation-section section" id="consultation">
           <Swoosh from="white" />
           <div className="consultation-atmosphere" aria-hidden="true">
