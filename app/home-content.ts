@@ -196,11 +196,12 @@ export const chairman = {
   name: "Mr. Junaid Ahmed",
   role: "Chairman, Aarez Global",
   message: [
-    "At Aarez Global, we believe that every ambition deserves an opportunity and every journey deserves the right guidance.",
-    "The world offers immense possibilities in education, immigration, business and investment. Our vision is to help individuals, families and organisations explore these opportunities with confidence and clarity.",
-    "We are committed to building an organisation founded on trust, integrity, professionalism and a genuine understanding of our clients' aspirations.",
-    "International decisions can shape lives, careers and businesses. We therefore strive to provide responsible guidance, personalised solutions and professional support at every stage.",
-    "Thank you for placing your trust in Aarez Global. We look forward to being part of your journey towards a world of possibilities.",
+    "We did not establish Aarez Global simply to enter the world of global mobility. We established it to make a difference.",
+    "Behind every aspiration to study, live, work or invest abroad lies a personal ambition, a family’s dream or a vision for a better future. We recognise the responsibility that comes with being entrusted with those aspirations.",
+    "My vision for Aarez Global is to build an organisation where integrity is non-negotiable, excellence is a culture, and every client’s ambition is treated as our own.",
+    "We aspire to be recognised not by the promises we make, but by the trust we earn, the opportunities we unlock and the lives we positively impact.",
+    "For us, success is not measured merely by business growth, but by the difference we make in the journeys of those who choose to believe in us.",
+    "Aarez Global is more than a business. It is a vision driven by purpose, built on trust and inspired by possibilities.",
   ],
 } as const;
 
