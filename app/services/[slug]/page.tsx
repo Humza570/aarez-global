@@ -54,10 +54,9 @@ export default async function ServicePage({ params }: Props) {
           <Swoosh from="photo" />
           <div className="container who-grid">
             <div className="who-copy">
-              <h2>Overview</h2>
               <p className="who-lead">{division.description}</p>
               <a className="button button-blue" href={`/?service=${division.slug}#consultation`}>
-                Discuss your options <ArrowRight size={18} />
+                Book a Consultation <ArrowRight size={18} />
               </a>
             </div>
             <div className="who-photo">
@@ -70,7 +69,7 @@ export default async function ServicePage({ params }: Props) {
           <Swoosh from="white" />
           <div className="container charter">
             <div className="charter-row">
-              <h2>How we help</h2>
+              <h2>Our Services</h2>
               <ul className="strive-list">
                 {division.features.map((feature) => (
                   <li key={feature}>{feature}</li>
@@ -78,7 +77,13 @@ export default async function ServicePage({ params }: Props) {
               </ul>
             </div>
             <div className="charter-row">
-              <h2>{division.id === "study" ? "Study destinations" : "Destinations"}</h2>
+              <h2>
+                {division.id === "study"
+                  ? "Our Study Destinations"
+                  : division.id === "skilled"
+                    ? "Our Key Destinations"
+                    : "Our Destinations"}
+              </h2>
               <ul className="value-line">
                 {division.destinations.map((name) => (
                   <li key={name}>{name}</li>
@@ -101,7 +106,7 @@ export default async function ServicePage({ params }: Props) {
                 </div>
               </div>
               <div className="charter-row">
-                <h2>Scholarship opportunities</h2>
+                <h2>Scholarship Opportunities</h2>
                 <ul className="strive-list">
                   {scholarships.opportunities.map((item) => (
                     <li key={item}>{item}</li>
@@ -109,7 +114,7 @@ export default async function ServicePage({ params }: Props) {
                 </ul>
               </div>
               <div className="charter-row">
-                <h2>Our assistance</h2>
+                <h2>Our Assistance</h2>
                 <ul className="strive-list">
                   {scholarships.assistance.map((item) => (
                     <li key={item}>{item}</li>
