@@ -98,8 +98,17 @@ export default function Header() {
             </button>
             {dropdown === "services" && (
               <div className="dropdown-panel">
+                <a href="/services" onClick={closeMenu}>
+                  All services
+                  <ChevronRight size={14} />
+                </a>
                 {divisions.map((item) => (
-                  <a href={`/#${item.id}`} key={item.id} onClick={closeMenu}>
+                  <a
+                    href={`/services/${item.slug}`}
+                    key={item.id}
+                    aria-current={pathname === `/services/${item.slug}` ? "page" : undefined}
+                    onClick={closeMenu}
+                  >
                     {item.title}
                     <ChevronRight size={14} />
                   </a>

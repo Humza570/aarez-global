@@ -26,7 +26,7 @@ const slides = [
     accent: "Business Migration.",
     image: "/images/about.webp",
     alt: "Business advisors in a boardroom meeting",
-    href: "#business",
+    href: "/services/business-migration",
   },
   {
     category: "INVESTMENT MIGRATION",
@@ -34,7 +34,7 @@ const slides = [
     accent: "Beyond Borders.",
     image: "/images/slide-investment.webp",
     alt: "International financial district at sunset",
-    href: "#investment",
+    href: "/services/investment-migration",
   },
   {
     category: "SKILLED IMMIGRATION",
@@ -42,7 +42,7 @@ const slides = [
     accent: "Beyond Borders.",
     image: "/images/slide-skilled.webp",
     alt: "Skilled engineering professionals reviewing plans in an office",
-    href: "#skilled",
+    href: "/services/skilled-immigration",
   },
   {
     category: "STUDY ABROAD & STUDENT VISAS",
@@ -50,7 +50,7 @@ const slides = [
     accent: "Your Future. Your World.",
     image: "/images/slide-study.webp",
     alt: "International university students on a British campus",
-    href: "#study",
+    href: "/services/study-abroad",
   },
 ];
 
@@ -132,10 +132,10 @@ export default function HeroCarousel() {
                   </p>
                   <ul className="overview-line">
                     {[
-                      ["Business Migration", "#business"],
-                      ["Investment Migration", "#investment"],
-                      ["Skilled Immigration", "#skilled"],
-                      ["Global Education", "#study"],
+                      ["Business Migration", "/services/business-migration"],
+                      ["Investment Migration", "/services/investment-migration"],
+                      ["Skilled Immigration", "/services/skilled-immigration"],
+                      ["Global Education", "/services/study-abroad"],
                     ].map(([label, href]) => (
                       <li key={href}>
                         <a href={href}>{label}</a>
@@ -165,7 +165,7 @@ export default function HeroCarousel() {
                       Book a Consultation <ArrowUpRight size={20} />
                     </a>
                     <a className="button button-outline" href={slide.href}>
-                      Explore this service <ArrowDown size={17} />
+                      Explore this service <ArrowRight size={17} />
                     </a>
                   </div>
                 </div>

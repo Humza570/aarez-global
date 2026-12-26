@@ -53,7 +53,7 @@ export default function Footer() {
           <a href="/">Home</a>
           <a href="/about">About Us</a>
           <a href="/about#leadership">Our Leadership</a>
-          <a href="/#services">Our Services</a>
+          <a href="/services">Our Services</a>
           <a href="/#destinations">Destinations</a>
           <a href="/#process">Our Process</a>
           <a href="/#faq">FAQs</a>
@@ -61,7 +61,7 @@ export default function Footer() {
         <div className="footer-links">
           <h3>Our Services</h3>
           {divisions.map((item) => (
-            <a key={item.id} href={`/#${item.id}`}>
+            <a key={item.id} href={`/services/${item.slug}`}>
               {item.title}
             </a>
           ))}

@@ -2,6 +2,8 @@
 export const divisions = [
   {
     id: "business",
+    slug: "business-migration",
+    destinations: ["Canada", "Australia", "United Kingdom", "Europe", "Turkey", "Malaysia", "Caribbean States", "Azerbaijan", "Singapore"],
     title: "Business Migration",
     tagline: "Think Global.",
     description:
@@ -18,6 +20,8 @@ export const divisions = [
   },
   {
     id: "investment",
+    slug: "investment-migration",
+    destinations: ["Canada", "Australia", "United Kingdom", "Europe", "Turkey", "Malaysia", "Caribbean States", "Azerbaijan", "Singapore"],
     title: "Investment Migration",
     tagline: "Invest Beyond Borders.",
     description:
@@ -32,6 +36,8 @@ export const divisions = [
   },
   {
     id: "skilled",
+    slug: "skilled-immigration",
+    destinations: ["Canada", "Australia"],
     title: "Skilled Immigration",
     tagline: "Build Your Future Beyond Borders.",
     description:
@@ -50,6 +56,8 @@ export const divisions = [
   },
   {
     id: "study",
+    slug: "study-abroad",
+    destinations: ["United Kingdom", "Australia", "Canada", "United States", "Turkey", "Malaysia", "China", "Europe", "Other international destinations"],
     title: "Study Abroad & Student Visas",
     tagline: "Your Education. Your Future. Your World.",
     description:

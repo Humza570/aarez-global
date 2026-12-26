@@ -27,6 +27,7 @@ const groups: [string, string?][] = [
   [".who-copy > *", "left"],
   [".who-photo", "right"],
   [".charter-row"],
+  [".service-index > li"],
   [".letter-grid > figure", "left"],
   [".letter-grid > div", "right"],
   [".footer-main > div"],

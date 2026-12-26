@@ -94,7 +94,7 @@ export default function Home() {
                 const Icon = serviceIcons[index];
                 return (
                   <li key={division.id}>
-                    <a href={`#${division.id}`}>
+                    <a href={`/services/${division.slug}`}>
                       <span className="offer-image">
                         <Image unoptimized src={division.image} alt={division.alt} fill sizes="(max-width: 600px) 100vw, (max-width: 1000px) 50vw, 25vw" />
                       </span>
@@ -118,10 +118,10 @@ export default function Home() {
             </div>
             <ul className="audience-panels">
               {[
-                ["/images/slide-skilled.webp", "Individuals and professionals", "#skilled"],
-                ["/images/slide-study.webp", "Students and families", "#study"],
-                ["/images/slide-business.webp", "Business owners and entrepreneurs", "#business"],
-                ["/images/slide-investment.webp", "Investors", "#investment"],
+                ["/images/slide-skilled.webp", "Individuals and professionals", "/services/skilled-immigration"],
+                ["/images/slide-study.webp", "Students and families", "/services/study-abroad"],
+                ["/images/slide-business.webp", "Business owners and entrepreneurs", "/services/business-migration"],
+                ["/images/slide-investment.webp", "Investors", "/services/investment-migration"],
               ].map(([image, title, href]) => (
                 <li key={title}>
                   <a href={href}>

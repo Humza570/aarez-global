@@ -1,4 +1,5 @@
 import type { MetadataRoute } from "next";
+import { divisions } from "./home-content";
 export default function sitemap(): MetadataRoute.Sitemap {
   const siteUrl = process.env.NEXT_PUBLIC_SITE_URL;
   return siteUrl
@@ -13,6 +14,11 @@ export default function sitemap(): MetadataRoute.Sitemap {
           changeFrequency: "monthly",
           priority: 0.8,
         },
+        ...["/services", ...divisions.map((item) => `/services/${item.slug}`)].map((path) => ({
+          url: new URL(path, siteUrl).toString(),
+          changeFrequency: "monthly" as const,
+          priority: 0.8,
+        })),
       ]
     : [];
 }

@@ -34,6 +34,11 @@ export default function Consultation() {
       if (window.location.hash === "#consultation") setMode("consultation");
     };
     sync();
+    // a service page can hand over its service to the form
+    const wanted = new URLSearchParams(window.location.search).get("service");
+    const match = divisions.find((item) => item.slug === wanted);
+    const select = document.querySelector<HTMLSelectElement>('select[name="service"]');
+    if (match && select) select.value = match.title;
     window.addEventListener("hashchange", sync);
     return () => window.removeEventListener("hashchange", sync);
   }, []);

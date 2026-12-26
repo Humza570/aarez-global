@@ -2729,3 +2729,13 @@ main, .site-footer { overflow-x: clip; }
   .overview-line a { font-size: 13.5px; }
 }
 @media (min-width: 801px) { .about-section .about-visual { min-height: 360px; } .about-section .about-content { align-self: center; } }
+
+/* Service pages. */
+.service-index { display: grid; gap: clamp(48px, 6vw, 84px); padding: 0; list-style: none; }
+.service-index .who-grid { align-items: center; }
+.service-index .who-photo { aspect-ratio: 16 / 10; min-height: 0; }
+.service-index .who-copy .button { margin-top: 12px; }
+@media (min-width: 801px) { .service-index li:nth-child(even) .who-photo { order: 2; } }
+.scholarship-page .charter-row + .charter-row { border-top-color: var(--line); }
+.scholarship-page .charter-row p, .charter.scholarship-page .strive-list li { color: var(--muted); }
+.charter.scholarship-page .strive-list li::before { background: linear-gradient(135deg, #9a6cf0, #5a2fb0); }
