@@ -12,6 +12,14 @@ import {
 import { useEffect, useState } from "react";
 import { divisions } from "../app/home-content";
 
+const pendingResources = [
+  "News & Updates",
+  "Our Partners",
+  "Privacy Policy",
+  "Terms & Conditions",
+  "Immigration Disclaimer",
+];
+
 const destinations = [
   "United Kingdom",
   "Canada",
@@ -88,31 +96,39 @@ export default function Header() {
           >
             About Us
           </a>
-          <div className="nav-dropdown">
+          <div className="nav-dropdown services-nav">
+            <a
+              href="/services"
+              aria-current={pathname === "/services" ? "page" : undefined}
+              onClick={closeMenu}
+            >
+              Our Services
+            </a>
             <button
               type="button"
+              aria-label="Toggle service links"
               aria-expanded={dropdown === "services"}
               onClick={() => toggle("services")}
             >
-              Our Services <ChevronDown size={14} />
+              <ChevronDown size={14} aria-hidden="true" />
             </button>
             {dropdown === "services" && (
               <div className="dropdown-panel">
-                <a href="/services" onClick={closeMenu}>
-                  All services
-                  <ChevronRight size={14} />
-                </a>
-                {divisions.map((item) => (
-                  <a
-                    href={`/services/${item.slug}`}
-                    key={item.id}
-                    aria-current={pathname === `/services/${item.slug}` ? "page" : undefined}
-                    onClick={closeMenu}
-                  >
-                    {item.title}
-                    <ChevronRight size={14} />
-                  </a>
-                ))}
+                {["business", "investment", "study", "skilled"].map((id) => {
+                  const item = divisions.find((division) => division.id === id)!;
+                  const href = `/services/${item.slug}`;
+                  return (
+                    <a
+                      href={href}
+                      key={item.id}
+                      aria-current={pathname === href ? "page" : undefined}
+                      onClick={closeMenu}
+                    >
+                      {item.title}
+                      <ChevronRight size={14} aria-hidden="true" />
+                    </a>
+                  );
+                })}
               </div>
             )}
           </div>
@@ -146,9 +162,28 @@ export default function Header() {
               </div>
             )}
           </div>
-          <a href="/#faq" onClick={closeMenu}>
-            FAQs
-          </a>
+          <div className="nav-dropdown">
+            <button
+              type="button"
+              aria-expanded={dropdown === "resources"}
+              onClick={() => toggle("resources")}
+            >
+              News &amp; Resources <ChevronDown size={14} aria-hidden="true" />
+            </button>
+            {dropdown === "resources" && (
+              <div className="dropdown-panel">
+                <a href="/#faq" onClick={closeMenu}>
+                  FAQs <ChevronRight size={14} aria-hidden="true" />
+                </a>
+                <a href="/#assessment" onClick={closeMenu}>
+                  Eligibility Assessment <ChevronRight size={14} aria-hidden="true" />
+                </a>
+                {pendingResources.map((label) => (
+                  <span key={label} aria-disabled="true">{label}</span>
+                ))}
+              </div>
+            )}
+          </div>
           <a href="/#consultation" onClick={closeMenu}>
             Contact Us
           </a>
