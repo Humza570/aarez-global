@@ -6,6 +6,7 @@ import { ArrowUpRight, ArrowDown, Check, ChevronDown, Compass, MapPin } from "lu
 import Header from "../../../components/Header";
 import Footer from "../../../components/Footer";
 import DestinationAtlas from "../../../components/DestinationAtlas";
+import RelatedDestinationCarousel from "../../../components/RelatedDestinationCarousel";
 import Swoosh from "../../../components/Swoosh";
 import { destinations, destinationServices } from "../../destination-content";
 import { destinationGuides } from "../../destination-guides";
@@ -35,6 +36,7 @@ export default async function DestinationPage({ params }: Props) {
   if (!item) notFound();
   const services = destinationServices(item.name);
   const guide = destinationGuides[slug];
+  const alternatives = destinations.filter((destination) => destination.slug !== slug);
   const [longitude, latitude] = item.location;
   const enquiry = `/?destination=${encodeURIComponent(slug)}`;
 
@@ -141,17 +143,30 @@ export default async function DestinationPage({ params }: Props) {
           <div><h2>Discuss your eligibility</h2><p>Share your background and goals for a preliminary review.</p></div>
           <Link className="button button-gold" href={`${enquiry}#assessment`}>Request an Assessment <ArrowUpRight size={18} /></Link>
         </section>
-        <section id="other-destinations" className="service-directory-section destination-blue-band destination-curve" aria-labelledby="more-destinations-title">
+        <section id="other-destinations" className="service-directory-section destination-blue-band destination-curve related-destinations" aria-labelledby="more-destinations-title">
           <Swoosh from="white" />
           <div className="container">
-            <h2 id="more-destinations-title">Explore other destinations</h2>
-            <ul className="service-related-grid">
-              {destinations.filter((destination) => destination.slug !== slug).map((destination) => (
-                <li key={destination.slug}>
-                  <Link href={`/destinations/${destination.slug}`}>{destination.name} <ArrowUpRight size={17} aria-hidden="true" /></Link>
+            <div className="related-destinations-heading">
+              <h2 id="more-destinations-title">Explore other destinations</h2>
+              <Link href="/destinations" className="button button-outline">View all destinations <ArrowUpRight size={17} aria-hidden="true" /></Link>
+            </div>
+            <RelatedDestinationCarousel key={slug}>
+              {alternatives.map(({ slug: destinationSlug, name, image }) => (
+                <li key={destinationSlug}>
+                  <Link href={`/destinations/${destinationSlug}`}>
+                    {image ? (
+                      <Image src={image} alt="" fill sizes="(max-width: 620px) 92vw, (max-width: 900px) 46vw, 31vw" unoptimized />
+                    ) : (
+                      <span className="related-destination-map" aria-hidden="true"><MapPin size={52} strokeWidth={1.25} /></span>
+                    )}
+                    <span className="related-destination-caption">
+                      <span>{name}</span>
+                      <span className="related-destination-arrow"><ArrowUpRight size={19} aria-hidden="true" /></span>
+                    </span>
+                  </Link>
                 </li>
               ))}
-            </ul>
+            </RelatedDestinationCarousel>
           </div>
         </section>
       </main>
