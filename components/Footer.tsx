@@ -2,6 +2,7 @@ import Image from "next/image";
 import { ArrowUpRight, Mail, MapPin, Phone, MessageCircle } from "lucide-react";
 import { contact, socialProfiles, whatsappHref } from "../app/contact";
 import { divisions } from "../app/home-content";
+import { policyLinks } from "../app/info-links";
 
 export default function Footer() {
   return (
@@ -57,6 +58,7 @@ export default function Footer() {
           <a href="/destinations">Destinations</a>
           <a href="/#process">Our Process</a>
           <a href="/#faq">FAQs</a>
+          <a href="/contact">Contact Us</a>
         </div>
         <div className="footer-links">
           <h3>Our Services</h3>
@@ -100,12 +102,11 @@ export default function Footer() {
       </div>
       <div className="container footer-bottom">
         <p>© {new Date().getFullYear()} Aarez Global. All Rights Reserved.</p>
-        <div>
-          <span aria-disabled="true">Privacy Policy</span>
-          <span aria-disabled="true">Terms & Conditions</span>
-          <span aria-disabled="true">Disclaimer</span>
-          <span aria-disabled="true">Refund Policy</span>
-        </div>
+        <nav aria-label="Website policies">
+          {policyLinks.map(({ slug, label }) => (
+            <a href={`/${slug}`} key={slug}>{label}</a>
+          ))}
+        </nav>
       </div>
     </footer>
   );

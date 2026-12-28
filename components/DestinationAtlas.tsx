@@ -1,8 +1,6 @@
 "use client";
 
-import { useId, useState } from "react";
-import Link from "next/link";
-import { ArrowUpRight } from "lucide-react";
+import { useId } from "react";
 import { geoGraticule10, geoInterpolate, geoOrthographic, geoPath } from "d3-geo";
 import { feature } from "topojson-client";
 import atlas from "world-atlas/land-110m.json";
@@ -26,15 +24,14 @@ const views = destinations.map((destination) => {
     land: path(land) ?? "",
     grid: path(grid) ?? "",
     route: path(route) ?? "",
-    origin: projection(origin)!,
-    destination: projection(destination.location)!,
+    origin: projection(origin)!.map((coordinate) => coordinate.toFixed(3)),
+    destination: projection(destination.location)!.map((coordinate) => coordinate.toFixed(3)),
   };
 });
 
 export default function DestinationAtlas({ slug }: { slug?: string }) {
-  const [active, setActive] = useState(0);
   const id = useId();
-  const index = slug ? destinations.findIndex((item) => item.slug === slug) : active;
+  const index = Math.max(0, destinations.findIndex((item) => item.slug === slug));
   const destination = destinations[index];
   const view = views[index];
 
@@ -69,14 +66,17 @@ export default function DestinationAtlas({ slug }: { slug?: string }) {
         ) : (
           <>
             <label htmlFor={`${id}-select`}>Preview a destination</label>
-            <div>
-              <select id={`${id}-select`} value={active} onChange={(event) => setActive(Number(event.target.value))}>
-                {destinations.map((item, i) => <option key={item.slug} value={i}>{item.name}</option>)}
-              </select>
-              <Link href={`/destinations/${destination.slug}`} aria-label={`View ${destination.name} profile`}>
-                <ArrowUpRight size={20} aria-hidden="true" />
-              </Link>
-            </div>
+            <select
+              id={`${id}-select`}
+              value=""
+              onChange={(event) => {
+                const selected = destinations.find((item) => item.slug === event.target.value);
+                if (selected) window.location.assign(`/destinations/${selected.slug}`);
+              }}
+            >
+              <option value="" disabled>Select a destination</option>
+              {destinations.map(({ slug, name }) => <option key={slug} value={slug}>{name}</option>)}
+            </select>
           </>
         )}
       </figcaption>

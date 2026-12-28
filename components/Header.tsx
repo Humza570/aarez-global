@@ -12,14 +12,8 @@ import {
 import { useEffect, useState } from "react";
 import { divisions } from "../app/home-content";
 import { destinations } from "../app/destination-content";
+import { resourceLinks } from "../app/info-links";
 
-const pendingResources = [
-  "News & Updates",
-  "Our Partners",
-  "Privacy Policy",
-  "Terms & Conditions",
-  "Immigration Disclaimer",
-];
 
 
 export default function Header() {
@@ -89,7 +83,7 @@ export default function Header() {
           >
             About Us
           </a>
-          <div className="nav-dropdown services-nav">
+          <div className="nav-dropdown services-nav" data-active={pathname === "/services" || pathname.startsWith("/services/") || undefined}>
             <a
               href="/services"
               aria-current={pathname === "/services" ? "page" : undefined}
@@ -125,7 +119,7 @@ export default function Header() {
               </div>
             )}
           </div>
-          <div className="nav-dropdown services-nav">
+          <div className="nav-dropdown services-nav" data-active={pathname === "/destinations" || pathname.startsWith("/destinations/") || undefined}>
             <a href="/destinations" aria-current={pathname === "/destinations" ? "page" : undefined} onClick={closeMenu}>
               Destinations
             </a>
@@ -150,7 +144,7 @@ export default function Header() {
               </div>
             )}
           </div>
-          <div className="nav-dropdown">
+          <div className="nav-dropdown" data-active={resourceLinks.some(({ slug }) => pathname === `/${slug}`) || undefined}>
             <button
               type="button"
               aria-expanded={dropdown === "resources"}
@@ -160,23 +154,19 @@ export default function Header() {
             </button>
             {dropdown === "resources" && (
               <div className="dropdown-panel">
-                <a href="/#faq" onClick={closeMenu}>
-                  FAQs <ChevronRight size={14} aria-hidden="true" />
-                </a>
-                <a href="/#assessment" onClick={closeMenu}>
-                  Eligibility Assessment <ChevronRight size={14} aria-hidden="true" />
-                </a>
-                {pendingResources.map((label) => (
-                  <span key={label} aria-disabled="true">{label}</span>
+                {resourceLinks.map(({ slug, label }) => (
+                  <a href={`/${slug}`} key={slug} aria-current={pathname === `/${slug}` ? "page" : undefined} onClick={closeMenu}>
+                    {label}<ChevronRight size={14} aria-hidden="true" />
+                  </a>
                 ))}
               </div>
             )}
           </div>
-          <a href="/#consultation" onClick={closeMenu}>
+          <a href="/contact" aria-current={pathname === "/contact" ? "page" : undefined} onClick={closeMenu}>
             Contact Us
           </a>
           <a
-            className="button button-gold mobile-consult"
+            className="button button-blue mobile-consult"
             href="/#consultation"
             onClick={closeMenu}
           >

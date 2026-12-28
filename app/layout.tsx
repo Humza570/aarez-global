@@ -1,3 +1,4 @@
+import "sweetalert2/dist/sweetalert2.min.css";
 import type { Metadata } from "next";
 import "./globals.css";
 import { contact } from "./contact";

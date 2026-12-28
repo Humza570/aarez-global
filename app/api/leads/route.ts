@@ -5,7 +5,6 @@ const fail = (message: string, status: number) => Response.json({ message }, { s
 export async function POST(req: Request) {
   const body = await req.json().catch(() => null);
   if (!body || typeof body !== "object") return fail("The enquiry could not be read.", 400);
-  if (body.website) return Response.json({ ok: true }); // honeypot: silently drop bots
 
   const lead: Record<string, string> = {};
   for (const f of FIELDS) lead[f] = String(body[f] ?? "").trim().slice(0, 2000);
@@ -13,14 +12,19 @@ export async function POST(req: Request) {
     return fail("Fill in your name, a valid email, phone number, service and consent.", 422);
 
   const url = process.env.LEADS_API_URL;
-  if (!url) return Response.json({ ok: true, preview: true });
+  const token = process.env.LEADS_API_TOKEN;
+  if (!url || !token) return fail("Online enquiry delivery is unavailable. Please contact us on WhatsApp.", 503);
 
   const res = await fetch(url, {
     method: "POST",
-    headers: { "Content-Type": "application/json", Accept: "application/json", Authorization: `Bearer ${process.env.LEADS_API_TOKEN ?? ""}` },
+    headers: { "Content-Type": "application/json", Accept: "application/json", Authorization: `Bearer ${token}` },
     body: JSON.stringify({ ...lead, submitted_at: new Date().toISOString() }),
     signal: AbortSignal.timeout(10_000),
   }).catch(() => null);
-  if (!res?.ok) return fail("We could not receive your enquiry just now. Please try again or message us on WhatsApp.", 502);
-  return Response.json({ ok: true });
+  const receipt = await res?.json().catch(() => null);
+  if (res?.status === 422 && typeof receipt?.message === "string") return fail(receipt.message, 422);
+  if (res?.status !== 201 || receipt?.ok !== true || !Number.isSafeInteger(receipt.reference) || receipt.reference < 1) {
+    return fail("We could not confirm receipt of your enquiry. Please try again or message us on WhatsApp.", 502);
+  }
+  return Response.json({ ok: true, reference: receipt.reference }, { status: 201 });
 }

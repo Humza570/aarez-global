@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import Swal from "sweetalert2";
 import { ArrowUpRight, ClipboardCheck, MessageCircle } from "lucide-react";
 import { divisions } from "../app/home-content";
 import { contact } from "../app/contact";
@@ -72,18 +73,29 @@ export default function Consultation() {
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ ...lead, type: mode }),
       });
-      const result = await response.json();
-      if (!response.ok) throw new Error(result.message);
-      if (result.preview) {
-        setMessage("Online delivery is not switched on yet, so nothing was sent. You can send these details on WhatsApp instead.");
-        setWhatsappLink(fallback);
-      } else {
-        setMessage("Thank you for contacting Aarez Global. Your enquiry has been received.");
-        form.reset();
+      const result = await response.json().catch(() => null);
+      if (!response.ok || result?.ok !== true || !Number.isSafeInteger(result.reference) || result.reference < 1) {
+        throw new Error(result?.message || "Your enquiry was not confirmed. Please try again.");
       }
+      const reference = `AG-${String(result.reference).padStart(6, "0")}`;
+      const confirmation = assessment
+        ? "Thank you for submitting your eligibility assessment. Our team will review your details and contact you using the information you provided."
+        : "Thank you for requesting a consultation. Our team will contact you using the information you provided to discuss the next steps.";
+      form.reset();
+      setMessage(`Enquiry received. Enquiry ID: ${reference}.`);
+      void Swal.fire({
+        icon: "success",
+        title: "Thank you for contacting Aarez Global",
+        text: confirmation,
+        footer: `Enquiry ID: ${reference}`,
+        confirmButtonText: "Done",
+        confirmButtonColor: "#5535a5",
+      });
     } catch (error) {
-      setMessage(error instanceof Error && error.message ? error.message : "Your enquiry was not sent. Please try again.");
+      const message = error instanceof Error && error.message ? error.message : "Your enquiry was not sent. Please try again.";
+      setMessage(message);
       setWhatsappLink(fallback);
+      void Swal.fire({ icon: "error", title: "Submission could not be confirmed", text: message, confirmButtonText: "Back to form", confirmButtonColor: "#5535a5" });
     } finally {
       setSending(false);
     }
@@ -124,7 +136,6 @@ export default function Consultation() {
             : "Complete the form below and our team will contact you."}
         </p>
         <form className="enquiry-form" onSubmit={submit}>
-          <input name="website" tabIndex={-1} autoComplete="off" aria-hidden="true" className="hp-field" />
           <div className="field-grid">
             <label>
               Full Name
