@@ -20,7 +20,7 @@ Route::middleware('guest')->group(function () {
 });
 
 Route::middleware('auth')->group(function () {
-    Route::get('/', [InboxController::class, 'index'])->name('dashboard');
+    Route::get('/dashboard', [InboxController::class, 'index'])->name('dashboard');
     Route::get('/inbox/{type}', [InboxController::class, 'list'])
         ->whereIn('type', ['consultation', 'assessment'])->name('inbox');
     Route::get('/inbox/{type}/export', [InboxController::class, 'export'])

@@ -12,7 +12,7 @@ class ExampleTest extends TestCase
      */
     public function test_the_dashboard_requires_authentication(): void
     {
-        $response = $this->get('/');
+        $response = $this->get('/dashboard');
 
         $response->assertRedirect(route('login'));
     }
