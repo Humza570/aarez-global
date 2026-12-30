@@ -1,6 +1,7 @@
 "use client";
 
 import { useId } from "react";
+import { useRouter } from "next/navigation";
 import { geoGraticule10, geoInterpolate, geoOrthographic, geoPath } from "d3-geo";
 import { feature } from "topojson-client";
 import atlas from "world-atlas/land-110m.json";
@@ -31,6 +32,7 @@ const views = destinations.map((destination) => {
 
 export default function DestinationAtlas({ slug }: { slug?: string }) {
   const id = useId();
+  const router = useRouter();
   const index = Math.max(0, destinations.findIndex((item) => item.slug === slug));
   const destination = destinations[index];
   const view = views[index];
@@ -71,7 +73,7 @@ export default function DestinationAtlas({ slug }: { slug?: string }) {
               value=""
               onChange={(event) => {
                 const selected = destinations.find((item) => item.slug === event.target.value);
-                if (selected) window.location.assign(`/destinations/${selected.slug}`);
+                if (selected) router.push(`/destinations/${selected.slug}#main-content`);
               }}
             >
               <option value="" disabled>Select a destination</option>

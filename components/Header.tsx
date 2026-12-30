@@ -1,6 +1,7 @@
 "use client";
 
 import Image from "next/image";
+import Link from "next/link";
 import { usePathname } from "next/navigation";
 import {
   ArrowUpRight,
@@ -9,7 +10,7 @@ import {
   Menu,
   X,
 } from "lucide-react";
-import { useEffect, useState } from "react";
+import { useEffect, useState, type PointerEvent } from "react";
 import { divisions } from "../app/home-content";
 import { destinations } from "../app/destination-content";
 import { resourceLinks } from "../app/info-links";
@@ -33,6 +34,20 @@ export default function Header() {
   };
   const toggle = (name: string) =>
     setDropdown((current) => (current === name ? null : name));
+  const desktopHover = (event: PointerEvent<HTMLDivElement>) =>
+    event.pointerType === "mouse" && window.matchMedia("(min-width: 1101px) and (any-hover: hover)").matches;
+
+  const hoverHandlers = (name: string) => ({
+    onPointerEnter: (event: PointerEvent<HTMLDivElement>) => {
+      if (desktopHover(event)) setDropdown(name);
+    },
+    onPointerLeave: (event: PointerEvent<HTMLDivElement>) => {
+      if (desktopHover(event)) {
+        setDropdown((current) => (current === name ? null : current));
+      }
+    },
+  });
+
   return (
     <header
       className={scrolled ? "header is-scrolled" : "header"}
@@ -41,7 +56,7 @@ export default function Header() {
       }}
     >
       <div className="container header-inner">
-        <a className="site-logo" href="/" aria-label="Aarez Global home">
+        <Link className="site-logo" href="/" aria-label="Aarez Global home">
           <Image
             unoptimized
             src="/aarez-logo.png"
@@ -50,7 +65,7 @@ export default function Header() {
             alt=""
             preload
           />
-        </a>
+        </Link>
         <button
           className="mobile-toggle"
           onClick={() => {
@@ -68,29 +83,29 @@ export default function Header() {
           aria-label="Primary navigation"
           className={open ? "navigation visible" : "navigation"}
         >
-          <a
+          <Link
             href="/"
             className="nav-home"
             aria-current={pathname === "/" ? "page" : undefined}
             onClick={closeMenu}
           >
             Home
-          </a>
-          <a
+          </Link>
+          <Link
             href="/about"
             aria-current={pathname === "/about" ? "page" : undefined}
             onClick={closeMenu}
           >
             About Us
-          </a>
-          <div className="nav-dropdown services-nav" data-active={pathname === "/services" || pathname.startsWith("/services/") || undefined}>
-            <a
+          </Link>
+          <div className="nav-dropdown services-nav" {...hoverHandlers("services")} data-active={pathname === "/services" || pathname.startsWith("/services/") || undefined}>
+            <Link
               href="/services"
               aria-current={pathname === "/services" ? "page" : undefined}
               onClick={closeMenu}
             >
               Our Services
-            </a>
+            </Link>
             <button
               type="button"
               aria-label="Toggle service links"
@@ -105,7 +120,7 @@ export default function Header() {
                   const item = divisions.find((division) => division.id === id)!;
                   const href = `/services/${item.slug}`;
                   return (
-                    <a
+                    <Link
                       href={href}
                       key={item.id}
                       aria-current={pathname === href ? "page" : undefined}
@@ -113,16 +128,16 @@ export default function Header() {
                     >
                       {item.title}
                       <ChevronRight size={14} aria-hidden="true" />
-                    </a>
+                    </Link>
                   );
                 })}
               </div>
             )}
           </div>
-          <div className="nav-dropdown services-nav" data-active={pathname === "/destinations" || pathname.startsWith("/destinations/") || undefined}>
-            <a href="/destinations" aria-current={pathname === "/destinations" ? "page" : undefined} onClick={closeMenu}>
+          <div className="nav-dropdown services-nav" {...hoverHandlers("destinations")} data-active={pathname === "/destinations" || pathname.startsWith("/destinations/") || undefined}>
+            <Link href="/destinations" aria-current={pathname === "/destinations" ? "page" : undefined} onClick={closeMenu}>
               Destinations
-            </a>
+            </Link>
             <button
               type="button"
               aria-label="Toggle destination links"
@@ -136,15 +151,15 @@ export default function Header() {
                 {destinations.map(({ name, slug }) => {
                   const href = `/destinations/${slug}`;
                   return (
-                    <a href={href} key={slug} aria-current={pathname === href ? "page" : undefined} onClick={closeMenu}>
+                    <Link href={href} key={slug} aria-current={pathname === href ? "page" : undefined} onClick={closeMenu}>
                       {name}<ChevronRight size={14} aria-hidden="true" />
-                    </a>
+                    </Link>
                   );
                 })}
               </div>
             )}
           </div>
-          <div className="nav-dropdown" data-active={resourceLinks.some(({ slug }) => pathname === `/${slug}`) || undefined}>
+          <div className="nav-dropdown" {...hoverHandlers("resources")} data-active={resourceLinks.some(({ slug }) => pathname === `/${slug}`) || undefined}>
             <button
               type="button"
               aria-expanded={dropdown === "resources"}
@@ -155,31 +170,31 @@ export default function Header() {
             {dropdown === "resources" && (
               <div className="dropdown-panel">
                 {resourceLinks.map(({ slug, label }) => (
-                  <a href={`/${slug}`} key={slug} aria-current={pathname === `/${slug}` ? "page" : undefined} onClick={closeMenu}>
+                  <Link href={`/${slug}`} key={slug} aria-current={pathname === `/${slug}` ? "page" : undefined} onClick={closeMenu}>
                     {label}<ChevronRight size={14} aria-hidden="true" />
-                  </a>
+                  </Link>
                 ))}
               </div>
             )}
           </div>
-          <a href="/contact" aria-current={pathname === "/contact" ? "page" : undefined} onClick={closeMenu}>
+          <Link href="/contact" aria-current={pathname === "/contact" ? "page" : undefined} onClick={closeMenu}>
             Contact Us
-          </a>
-          <a
+          </Link>
+          <Link
             className="button button-blue mobile-consult"
             href="/#consultation"
             onClick={closeMenu}
           >
             Book a Consultation <ArrowUpRight size={17} />
-          </a>
+          </Link>
         </nav>
-        <a
+        <Link
           className="button button-blue header-cta"
           href="/#consultation"
           onClick={closeMenu}
         >
           Book a Consultation <ArrowUpRight size={18} />
-        </a>
+        </Link>
       </div>
     </header>
   );

@@ -43,8 +43,23 @@ export default function Consultation() {
     const destination = destinationProfiles.find(({ slug }) => slug === params.get("destination"));
     const destinationSelect = document.querySelector<HTMLSelectElement>('select[name="destination"]');
     if (destination && destinationSelect) destinationSelect.value = destination.name;
+    const selectEnquiryMode = (event: MouseEvent) => {
+      if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+      if (!(event.target instanceof Element)) return;
+      const link = event.target.closest<HTMLAnchorElement>("a[href]");
+      if (!link || link.target && link.target !== "_self") return;
+      if (link.origin !== window.location.origin || link.pathname !== window.location.pathname) return;
+      if (link.hash === "#assessment") setMode("assessment");
+      if (link.hash === "#consultation") setMode("consultation");
+    };
+    document.addEventListener("click", selectEnquiryMode);
     window.addEventListener("hashchange", sync);
-    return () => window.removeEventListener("hashchange", sync);
+    window.addEventListener("popstate", sync);
+    return () => {
+      document.removeEventListener("click", selectEnquiryMode);
+      window.removeEventListener("hashchange", sync);
+      window.removeEventListener("popstate", sync);
+    };
   }, []);
   const [sending, setSending] = useState(false);
   const [whatsappLink, setWhatsappLink] = useState("");

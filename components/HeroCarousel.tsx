@@ -1,6 +1,7 @@
 "use client";
 
 import Image from "next/image";
+import Link from "next/link";
 import {
   ArrowDown,
   ArrowLeft,
@@ -138,7 +139,7 @@ export default function HeroCarousel() {
                       ["Global Education", "/services/study-abroad"],
                     ].map(([label, href]) => (
                       <li key={href}>
-                        <a href={href}>{label}</a>
+                        <Link href={href}>{label}</Link>
                       </li>
                     ))}
                   </ul>
@@ -164,9 +165,9 @@ export default function HeroCarousel() {
                     <a className="button button-gold" href="#consultation">
                       Book a Consultation <ArrowUpRight size={20} />
                     </a>
-                    <a className="button button-outline" href={slide.href}>
+                    <Link className="button button-outline" href={slide.href}>
                       Explore this service <ArrowRight size={17} />
-                    </a>
+                    </Link>
                   </div>
                 </div>
               )}

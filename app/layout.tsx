@@ -59,7 +59,7 @@ export default function RootLayout({
     ...(siteUrl ? { url: siteUrl } : {}),
   };
   return (
-    <html lang="en">
+    <html lang="en" data-scroll-behavior="smooth">
       <body>
         <a className="skip-link" href="#main-content">
           Skip to content

@@ -1,4 +1,5 @@
 import Image from "next/image";
+import Link from "next/link";
 import { ArrowUpRight, Mail, MapPin, Phone, MessageCircle } from "lucide-react";
 import { contact, socialProfiles, whatsappHref } from "../app/contact";
 import { divisions } from "../app/home-content";
@@ -14,13 +15,13 @@ export default function Footer() {
             Book your consultation with Aarez Global today.
           </p>
         </div>
-        <a className="button button-gold" href="/#consultation">
+        <Link className="button button-gold" href="/#consultation">
           Book a Consultation <ArrowUpRight size={19} />
-        </a>
+        </Link>
       </div>
       <div className="container footer-main">
         <div className="footer-identity">
-          <a href="/" aria-label="Aarez Global home">
+          <Link href="/" aria-label="Aarez Global home">
             <Image
               unoptimized
               src="/aarez-logo.png"
@@ -28,7 +29,7 @@ export default function Footer() {
               width={700}
               height={195}
             />
-          </a>
+          </Link>
           <p>
             <strong>Ambition Knows No Borders.</strong>
             <br />
@@ -51,23 +52,23 @@ export default function Footer() {
         </div>
         <div className="footer-links">
           <h3>Explore</h3>
-          <a href="/">Home</a>
-          <a href="/about">About Us</a>
-          <a href="/about#leadership">Our Leadership</a>
-          <a href="/services">Our Services</a>
-          <a href="/destinations">Destinations</a>
-          <a href="/#process">Our Process</a>
-          <a href="/#faq">FAQs</a>
-          <a href="/contact">Contact Us</a>
+          <Link href="/">Home</Link>
+          <Link href="/about">About Us</Link>
+          <Link href="/about#leadership">Our Leadership</Link>
+          <Link href="/services">Our Services</Link>
+          <Link href="/destinations">Destinations</Link>
+          <Link href="/#process">Our Process</Link>
+          <Link href="/#faq">FAQs</Link>
+          <Link href="/contact">Contact Us</Link>
         </div>
         <div className="footer-links">
           <h3>Our Services</h3>
           {divisions.map((item) => (
-            <a key={item.id} href={`/services/${item.slug}`}>
+            <Link key={item.id} href={`/services/${item.slug}`}>
               {item.title}
-            </a>
+            </Link>
           ))}
-          <a href="/#assessment">Eligibility Assessment</a>
+          <Link href="/#assessment">Eligibility Assessment</Link>
         </div>
         <div className="footer-contact">
           <h3>Contact Us</h3>
@@ -104,7 +105,7 @@ export default function Footer() {
         <p>© {new Date().getFullYear()} Aarez Global. All Rights Reserved.</p>
         <nav aria-label="Website policies">
           {policyLinks.map(({ slug, label }) => (
-            <a href={`/${slug}`} key={slug}>{label}</a>
+            <Link href={`/${slug}`} key={slug}>{label}</Link>
           ))}
         </nav>
       </div>

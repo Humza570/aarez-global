@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import CinematicEarth from "./CinematicEarth";
 import Swoosh from "./Swoosh";
 import Image from "next/image";
+import Link from "next/link";
 import { destinations as destinationProfiles } from "../app/destination-content";
 const destinations = [
   {
@@ -143,9 +144,9 @@ export default function DestinationExplorer() {
                     <span key={topic}>{topic}</span>
                   ))}
                 </div>
-                <a className="text-link" href={profile ? `/destinations/${profile.slug}` : "/destinations"}>
+                <Link className="text-link" href={profile ? `/destinations/${profile.slug}` : "/destinations"}>
                   View destination profile <span aria-hidden="true">↗</span>
-                </a>
+                </Link>
               </div>
             </article>
           </div>

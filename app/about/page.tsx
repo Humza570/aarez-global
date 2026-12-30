@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Image from "next/image";
+import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import Header from "../../components/Header";
 import Footer from "../../components/Footer";
@@ -53,9 +54,9 @@ export default function AboutPage() {
                 attention and a commitment to transparency, integrity and
                 service excellence.
               </p>
-              <a className="button button-blue" href="/#consultation">
+              <Link className="button button-blue" href="/#consultation">
                 Speak to an Advisor <ArrowRight size={18} />
-              </a>
+              </Link>
             </div>
             <div className="who-photo">
               <Image

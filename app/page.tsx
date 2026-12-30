@@ -1,4 +1,5 @@
 import Image from "next/image";
+import Link from "next/link";
 import {
   ArrowRight,
   Globe2,
@@ -67,9 +68,9 @@ export default function Home() {
                 global mobility consultancy dedicated to connecting people with
                 opportunities around the world.
               </p>
-              <a className="button button-blue" href="/about">
+              <Link className="button button-blue" href="/about">
                 Read more about us <ArrowRight size={18} />
-              </a>
+              </Link>
             </div>
           </div>
         </section>
@@ -84,7 +85,7 @@ export default function Home() {
                 const Icon = serviceIcons[index];
                 return (
                   <li key={division.id}>
-                    <a href={`/services/${division.slug}`}>
+                    <Link href={`/services/${division.slug}`}>
                       <span className="offer-image">
                         <Image unoptimized src={division.image} alt={division.alt} fill sizes="(max-width: 600px) 100vw, (max-width: 1000px) 50vw, 25vw" />
                       </span>
@@ -93,7 +94,7 @@ export default function Home() {
                         <strong>{division.title}</strong>
                         <em>View details <ArrowRight size={16} aria-hidden="true" /></em>
                       </span>
-                    </a>
+                    </Link>
                   </li>
                 );
               })}
@@ -114,12 +115,12 @@ export default function Home() {
                 ["/images/slide-investment.webp", "Investors", "/services/investment-migration"],
               ].map(([image, title, href]) => (
                 <li key={title}>
-                  <a href={href}>
+                  <Link href={href}>
                     <Image unoptimized src={image} alt="" fill sizes="(max-width: 600px) 100vw, (max-width: 1000px) 50vw, 25vw" />
                     <span className="audience-copy">
                       <strong>{title}</strong>
                     </span>
-                  </a>
+                  </Link>
                 </li>
               ))}
             </ul>
